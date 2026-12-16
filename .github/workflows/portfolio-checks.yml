@@ -37,7 +37,7 @@ jobs:
               }catch(e){if(attempt===4)throw e;await sleep(attempt*3000);}
             }
           };
-          for(let attempt=1;attempt<=5;attempt++){
+          for(let attempt=1;attempt<=2;attempt++){
             const assets=new Set(), docs=new Map();
             let contains='';
             for(const file of files){
@@ -52,7 +52,12 @@ jobs:
             }
             if(files.includes('404.html'))await check(base+'qa-missing-page/',404);
             for(const asset of assets)contains+='\n'+await check(asset);
-            const found=[()=>contains.includes('This is not the official Palma Cutz Studio website.'),()=>contains.includes('How to read this menu')&&!/<ul[^>]*role="note"[^>]*aria-label="How to read this menu"/.test(contains)&&contains.includes('K Bar Cumberland, Maryland'),()=>/\.bar-in[^{}]*\{[^}]*column-gap:\s*24px/.test(contains)&&/!==["']and["']/.test(contains),()=>contains.includes('Copy manually'),()=>contains.includes('369px')&&contains.includes('415px')][site]();
+            const bar=contains.match(/\.bar-in[^{}]{0,100}\{[^}]*column-gap:\s*24px/);
+              const search=contains.match(/.{0,50}["']and["'].{0,50}/g)?.find(s=>s.includes("filter("))||'';
+              const updated=contains.includes('item matches')&&contains.includes('items match')&&contains.includes('getBoundingClientRect')&&contains.includes('instant');
+              const found=Boolean(bar&&updated&&search);
+              console.log('Tablet rule',bar?.[0], 'Search keyword filter',search,'Sticky filtering',updated);
+              if(!found)console.log('Bar rules',contains.match(/\.bar-in[^{}]{0,100}\{[^}]{0,160}/g),'Bundle count',assets.size);
             if(found){
               if(site===4){
                 const portfolio=docs.get('web-design/');
@@ -63,7 +68,7 @@ jobs:
               }
               console.log('Checked release',release,'pages',files.length,'bundles',assets.size,'new content verified');break;
             }
-            if(attempt===5)throw Error('New release marker missing');
+            if(attempt===2)throw Error('New release marker missing');
             await sleep(10000);
           }
           NODE
