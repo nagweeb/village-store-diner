@@ -1,0 +1,129 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Key from '../components/Key.astro';
+import Photo from '../components/Photo.astro';
+import Gallery from '../components/Gallery.astro';
+import CrossroadsMap from '../components/CrossroadsMap.astro';
+import { business, tel, url } from '../lib/site';
+const banner = 'https://thecatoctinbanner.com/the-village-store-in-detour-moves-to-new-location-at-crossroads-in-keymar/';
+
+const album = [
+  { name: 'storefront', caption: 'The front porch on a clear day', alt: 'The blue storefront with a stone porch wall under a blue sky', ratio: '16/9', area: '1 / 1 / 2 / 8' },
+  { name: 'shrimp-sub', caption: 'A loaded shrimp sub in the dining room', alt: 'A sub piled with fried shrimp, tomato and lettuce, with the dining room behind it', ratio: '4/5', area: '1 / 8 / 3 / 13' },
+  { name: 'soup-board', caption: 'The kettle chalkboard', alt: 'A kettle-shaped chalkboard listing the soups of the day', ratio: '1/1', area: '2 / 1 / 3 / 4' },
+  { name: 'brown-eggs', caption: 'Brown eggs in the cooler', alt: 'Cartons of brown eggs', ratio: '1/1', area: '2 / 4 / 3 / 8' },
+  { name: 'cuban-melt', caption: 'A pressed sandwich off the grill', alt: 'A pressed and melted sandwich', ratio: '1/1', area: '3 / 1 / 4 / 5' },
+  { name: 'honey', caption: 'Honey from a farm in Keymar', alt: 'Rows of honey jars on a shelf', ratio: '16/9', area: '3 / 5 / 4 / 10' },
+  { name: 'burger-egg', caption: 'A burger with a fried egg on top', alt: 'A burger topped with a fried egg', ratio: '3/4', area: '3 / 10 / 4 / 13' },
+];
+---
+
+<Base
+  path="/our-story/"
+  title="Our story | The Village Store & Diner, Keymar, MD"
+  description="How a country store from Detour ended up at the crossroads in Keymar, Maryland, with a kitchen, a dining room and the lights back on."
+>
+  <section class="open">
+    <div class="wrap open-in">
+      <div>
+        <h1>At home in Keymar</h1>
+        <p class="lede">Where two country roads cross, there’s a blue building with a yellow sign out front. Breakfast is on at six.</p>
+      </div>
+      <Photo name="dining-room" alt="The dining room, with tables set out along a mint green wall" ratio="4/3" position="50% 0%" sizes="(max-width: 899px) 90vw, 46vw" eager />
+    </div>
+  </section>
+
+  <section class="section move">
+    <div class="wrap move-in">
+      <Key />
+      <div class="prose">
+        <h2>From Detour to the crossroads</h2>
+        <p>The Village Store got its start in rented space in Detour, just west of here. From there it moved to the corner of Route 194 and Middleburg Road.</p>
+        <p>The building it moved into had been a barroom, closed for a long time and dark inside. It took a full renovation to turn it into what you see now: a bright dining room on one side, and shelves and coolers on the other.</p>
+        <p class="source">This history comes from <a href={banner} target="_blank" rel="noopener">a story in The Catoctin Banner</a>.</p>
+      </div>
+      <Photo class="reveal" name="roadside-sign" alt="The yellow Village Store sign beside the road" ratio="1/1" sizes="(max-width: 899px) 90vw, 30vw" />
+    </div>
+  </section>
+
+  <section class="meet">
+    <Photo name="bacon-eggs" alt="Bacon and eggs on a plate" ratio="4/3" sizes="(max-width: 899px) 100vw, 50vw" class="bleed" />
+    <div class="meet-text">
+      <h2>Where the neighborhood meets</h2>
+      <p>Some people are here before work for eggs and scrapple. Some come in for milk and leave with a sub. Around here, lunch and errands tend to be the same trip.</p>
+      <p>Order at the counter, then find a table or take it along.</p>
+      <a class="link" href={url('/menu/')}><span>See what’s cooking</span><Icon name="arrow" /></a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="album-h">More than a place to eat</h2>
+      <p class="lede album-p">A few pictures from the kitchen, the shelves and the porch.</p>
+      <Gallery photos={album} />
+    </div>
+  </section>
+
+  <section class="roads">
+    <div class="wrap roads-in">
+      <div>
+        <h2>Out where the roads cross</h2>
+        <p>Keymar sits in the farmland of western Carroll County, south of Taneytown and north of Woodsboro. Key’s highway runs right past the door: Route 194 is named for Francis Scott Key, who was born a few miles up the road.</p>
+        <p>Look at the ribbon on the diner’s logo and you’ll find a pair of keys there too: the key to Keymar.</p>
+      </div>
+      <div><CrossroadsMap /><p class="fine">Drawn by hand, not to scale</p></div>
+    </div>
+  </section>
+
+  <section class="invite on-dark">
+    <div class="wrap invite-in">
+      <h2>Come by and say hello</h2>
+      <div class="actions">
+        <a class="btn btn-yellow" href={url('/visit/')}>Hours and directions</a>
+        <a class="btn btn-pale" href={tel}><Icon name="phone" />{business.phone.display}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .open { background: var(--mint); }
+  .open-in { display: grid; grid-template-columns: 1fr 1fr; gap: 32px clamp(32px, 5vw, 80px); align-items: center; padding-block: clamp(32px, 4vw, 56px); }
+  .open h1 { font-size: clamp(2.75rem, 1.6rem + 5vw, 6rem); line-height: 0.98; margin-bottom: 24px; }
+  .open .lede { color: var(--ink); max-width: 25em; font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); }
+
+  .move-in { display: grid; grid-template-columns: 112px 6fr 4fr; gap: 32px clamp(24px, 4vw, 64px); align-items: center; }
+  .move :global(.key) { width: 112px; color: var(--red); align-self: start; margin-top: 12px; }
+  .prose h2 { margin-bottom: 20px; }
+  .prose p { font-size: 1.25rem; line-height: 1.6; max-width: 32em; margin-bottom: 16px; }
+  .prose .source { font-size: 1rem; color: var(--ink-2); }
+  .source a { text-underline-offset: 3px; }
+
+  .meet { display: grid; grid-template-columns: 1fr 1fr; background: var(--red); color: #fff; }
+  .meet :global(.bleed) { border-radius: 0; }
+  .meet :global(.bleed img) { height: 100%; }
+  .meet-text { align-self: center; padding: 48px clamp(20px, 6vw, 96px); max-width: 44rem; }
+  .meet h2 { color: #fff; margin-bottom: 16px; }
+  .meet p { font-size: 1.25rem; line-height: 1.55; margin-bottom: 12px; max-width: 28em; }
+  .meet .link { color: #fff; margin-top: 8px; }
+  .meet .link:focus-visible { outline-color: var(--yellow); }
+
+  .album-h { margin-bottom: 8px; }
+  .album-p { margin-bottom: 32px; }
+
+  .roads { background: var(--sky); padding-block: var(--section); }
+  .roads-in { display: grid; grid-template-columns: 5fr 6fr; gap: 40px clamp(40px, 6vw, 96px); align-items: center; }
+  .roads h2 { margin-bottom: 16px; }
+  .roads p { margin-bottom: 12px; max-width: 32em; }
+  .roads .fine { font-size: 1rem; color: var(--ink-2); margin: 8px 0 0; }
+
+  .invite { background: var(--navy); }
+  .invite-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; padding-block: 56px; }
+  .invite h2 { color: #fff; }
+
+  @media (max-width: 899px) {
+    .open-in, .move-in, .meet, .roads-in { grid-template-columns: minmax(0, 1fr); }
+    .move :global(.key) { width: 72px; margin: 0 0 -12px; }
+  }
+</style>

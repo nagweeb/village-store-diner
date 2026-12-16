@@ -1,0 +1,12 @@
+---
+import { money, type MenuItem } from '../lib/site';
+interface Props { dish: MenuItem }
+const { dish } = Astro.props;
+---
+
+<div class="dish-line">
+  <span class="dish-name">{dish.name}</span>
+  <span class="dish-dots" aria-hidden="true"></span>
+  <span class="dish-price">{dish.price === null ? 'Call for price' : money(dish.price)}</span>
+</div>
+{dish.description && <p class="dish-desc">{dish.description}</p>}

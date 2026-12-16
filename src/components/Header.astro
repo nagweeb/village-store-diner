@@ -1,0 +1,108 @@
+---
+import logo from '../assets/brand/logo.svg?url';
+import Icon from './Icon.astro';
+import Key from './Key.astro';
+import Status from './Status.astro';
+import { addressLine, business, nav, tel, url } from '../lib/site';
+interface Props { path: string }
+const { path } = Astro.props;
+---
+
+<aside aria-label="Announcements">
+<p class="notice">Independent design concept. Not the official website.</p>
+<div class="strip on-dark">
+  <div class="wrap strip-in">
+    <span class="strip-place">Keymar, Maryland</span>
+    <Status />
+    <a class="strip-phone" href={tel}>Carryout {business.phone.display}</a>
+  </div>
+</div>
+</aside>
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="logo" href={url('/')} aria-label={`${business.name}, home`}>
+      <img src={logo} alt="" width="143" height="72" />
+    </a>
+    <nav class="desk" aria-label="Main">
+      <ul>
+        {nav.map((n) => (
+          <li><a href={url(n.path)} aria-current={n.path === path ? 'page' : undefined}><span>{n.label}</span></a></li>
+        ))}
+      </ul>
+    </nav>
+    <a class="btn btn-red call" href={tel}><Icon name="phone" />Call to order</a>
+    <button class="burger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobile-nav" data-nav-open>
+      <Icon name="bars" size={28} /><span class="sr-only">Open site navigation</span>
+    </button>
+  </div>
+</header>
+
+<dialog id="mobile-nav" class="mnav on-dark" aria-label="Site menu">
+  <div class="mnav-top">
+    <Key />
+    <button type="button" data-nav-close><Icon name="close" size={24} /><span>Close</span></button>
+  </div>
+  <nav aria-label="Mobile">
+    <ul>
+      {nav.map((n) => (
+        <li><a href={url(n.path)} aria-current={n.path === path ? 'page' : undefined}>{n.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+  <div class="mnav-foot">
+    <Status />
+    <p>{addressLine}</p>
+    <div class="actions">
+      <a class="btn btn-red" href={tel}><Icon name="phone" />Call to order</a>
+      <a class="btn btn-pale" href={business.links.directions} target="_blank" rel="noopener"><Icon name="route" />Directions</a>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .notice { padding: 4px 16px; text-align: center; font-size: 0.875rem; line-height: 20px; color: var(--ink-2); background: var(--parchment); }
+  .strip { background: var(--navy); color: #fff; font-size: 0.9375rem; line-height: 24px; }
+  .strip-in { display: flex; justify-content: space-between; align-items: center; gap: 4px 24px; min-height: 40px; }
+  .strip-phone { text-decoration: none; padding-block: 8px; }
+  .strip-phone:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  .site-header { position: sticky; top: 0; z-index: 20; background: var(--ivory); border-bottom: 1px solid var(--rule); }
+  .header-in { display: flex; align-items: center; gap: 24px; height: var(--header); }
+  .logo { flex: none; display: block; }
+  .logo img { width: auto; height: calc(var(--header) - 16px); }
+  .desk { margin-left: auto; }
+  .desk ul { display: flex; gap: clamp(16px, 2.4vw, 36px); }
+  .desk a { display: flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--navy); text-decoration: none; }
+  .desk a span { padding-bottom: 4px; background: linear-gradient(var(--red), var(--red)) 0 100% / 0 3px no-repeat; transition: background-size 0.35s var(--ease); }
+  .desk a:hover span, .desk a[aria-current] span { background-size: 100% 3px; }
+  .call { min-height: 48px; margin-left: 8px; padding-inline: 20px; }
+
+  .burger, .mnav button {
+    display: inline-flex; align-items: center; gap: 8px; justify-content: center; min-width: 48px; min-height: 48px; padding: 0 8px;
+    background: none; border: 0; font-weight: 600; color: var(--navy);
+  }
+  .burger { display: none; margin-left: auto; margin-right: -8px; }
+  @media (max-width: 899px) {
+    .desk, .call, .strip-phone, .strip-place { display: none; }
+    .strip-in { justify-content: center; }
+    .burger { display: inline-flex; }
+  }
+
+  .mnav {
+    width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 12px var(--gutter) calc(24px + env(safe-area-inset-bottom, 0px));
+    border: 0; background: var(--navy); color: #fff; overflow-y: auto;
+    opacity: 0; transform: translateY(-12px);
+    transition: opacity 0.3s var(--ease), transform 0.3s var(--ease), display 0.3s allow-discrete, overlay 0.3s allow-discrete;
+  }
+  .mnav[open] { display: flex; flex-direction: column; opacity: 1; transform: none; }
+  @starting-style { .mnav[open] { opacity: 0; transform: translateY(-12px); } }
+  .mnav-top { display: flex; justify-content: space-between; align-items: center; color: var(--yellow); }
+  .mnav button { color: #fff; margin-right: -8px; }
+  .mnav nav { margin-block: auto; padding-block: 16px; }
+  .mnav nav a { display: block; padding: 10px 0; font: 600 clamp(1.75rem, 8.5vw, 2.5rem)/1.2 var(--display); text-decoration: none; }
+  .mnav nav a[aria-current] { color: var(--yellow); }
+  .mnav-foot { display: grid; gap: 4px; }
+  .mnav-foot .actions { margin-top: 16px; }
+  .mnav-foot .btn { flex: 1; padding-inline: 12px; }
+</style>

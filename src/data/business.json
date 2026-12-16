@@ -1,0 +1,37 @@
+{
+  "name": "The Village Store & Diner",
+  "shortName": "Village Store & Diner",
+  "slogan": "The Key to Keymar",
+  "phone": { "display": "(410) 775-2966", "tel": "+14107752966" },
+  "address": {
+    "street": "6694 Middleburg Road",
+    "city": "Keymar",
+    "state": "Maryland",
+    "stateCode": "MD",
+    "zip": "21757"
+  },
+  "geo": { "lat": 39.6032011, "lng": -77.2368023 },
+  "links": {
+    "facebook": "https://www.facebook.com/thevillagestore1/",
+    "googleMaps": "https://www.google.com/maps/search/?api=1&query=The+Village+Store+and+Diner+Keymar+Maryland",
+    "directions": "https://www.google.com/maps/dir/?api=1&destination=The+Village+Store+and+Diner%2C+6694+Middleburg+Road%2C+Keymar%2C+MD+21757",
+    "appleMaps": "https://maps.apple.com/?q=The+Village+Store+and+Diner&address=6694+Middleburg+Road,+Keymar,+MD+21757",
+    "mapEmbed": "https://www.google.com/maps?q=The+Village+Store+and+Diner,+6694+Middleburg+Rd,+Keymar,+MD+21757&z=14&output=embed",
+    "uberEats": "https://www.ubereats.com/store/village-store-and-diner-6694-middleburg-road/B_eDcZODUq2dBbOWKnf1TA"
+  },
+  "hours": {
+    "confirmed": true,
+    "timezone": "America/New_York",
+    "kitchenClosesMinutesBefore": 30,
+    "week": {
+      "sunday": null,
+      "monday": { "open": "06:00", "close": "19:00" },
+      "tuesday": { "open": "06:00", "close": "19:00" },
+      "wednesday": { "open": "06:00", "close": "19:00" },
+      "thursday": { "open": "06:00", "close": "19:00" },
+      "friday": { "open": "06:00", "close": "19:30" },
+      "saturday": { "open": "06:00", "close": "19:30" }
+    },
+    "exceptions": {}
+  }
+}

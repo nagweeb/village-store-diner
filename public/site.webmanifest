@@ -1,0 +1,14 @@
+{
+  "name": "The Village Store & Diner",
+  "short_name": "Village Store",
+  "description": "Menu, hours and directions for the neighborhood store and diner in Keymar, Maryland.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#faf6ec",
+  "theme_color": "#14295c",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,130 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import Status from '../components/Status.astro';
+import HoursList from '../components/HoursList.astro';
+import CrossroadsMap from '../components/CrossroadsMap.astro';
+import { addressLine, business, tel, url } from '../lib/site';
+const { address: a, links, phone } = business;
+---
+
+<Base
+  path="/visit/"
+  title="Hours and directions | The Village Store & Diner, Keymar, MD"
+  description="Find The Village Store & Diner at 6694 Middleburg Road, Keymar, MD 21757. Hours, map, directions, carryout and answers to common questions."
+>
+  <section class="top">
+    <div class="wrap top-in">
+      <div class="where">
+        <h1>Look for the yellow sign</h1>
+        <p class="addr">{a.street}<br />{a.city}, {a.state} {a.zip}</p>
+        <div class="actions">
+          <a class="btn btn-red" href={links.directions} target="_blank" rel="noopener"><Icon name="route" />Get directions</a>
+          <a class="btn btn-line" href={tel}><Icon name="phone" />{phone.display}</a>
+        </div>
+        <ul class="maps">
+          <li><button type="button" class="link" data-copy={addressLine}><Icon name="copy" /><span data-copy-label aria-live="polite">Copy address</span></button></li>
+          <li><a class="link" href={links.googleMaps} target="_blank" rel="noopener"><span>Google Maps</span></a></li>
+          <li><a class="link" href={links.appleMaps} target="_blank" rel="noopener"><span>Apple Maps</span></a></li>
+        </ul>
+      </div>
+      <Photo name="roadside-sign" alt="The yellow roadside sign reading The Village Store, Deli, Beer, Wine, Liquor, Lottery" ratio="1/1" sizes="(max-width: 899px) 90vw, 40vw" eager />
+    </div>
+  </section>
+
+  <section class="section hours">
+    <div class="wrap hours-in">
+      <div>
+        <h2>Hours</h2>
+        <p class="now"><Status /></p>
+        <HoursList full />
+        <p class="fine">Hours can change on holidays and in bad weather. Please call before a long drive.</p>
+      </div>
+      <div class="carry">
+        <h2>Carryout</h2>
+        <p>Call <a href={tel}>{phone.display}</a>, tell us what you’d like, and pick it up at the counter. For big orders like a dozen pieces of chicken, give the kitchen a head start.</p>
+        <dl>
+          <div><dt>Last orders</dt><dd>The kitchen stops 30 minutes before closing</dd></div>
+          <div><dt>Breakfast</dt><dd>Until 11 AM on weekdays. Call about Saturdays</dd></div>
+          <div><dt>Online</dt><dd><a href={links.uberEats} target="_blank" rel="noopener">Order on Uber Eats</a></dd></div>
+        </dl>
+        <a class="link" href={url('/menu/')}><span>See the menu</span><Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="map-sec" aria-label="Maps">
+    <div class="wrap map-in">
+      <div class="gmap" data-map-box>
+        <CrossroadsMap />
+        <button class="btn btn-yellow" type="button" data-map={links.mapEmbed}>Open the live Google map</button>
+      </div>
+      <div>
+        <h2>Coming from</h2>
+        <dl class="from">
+          <div><dt>Taneytown</dt><dd>South on Route 194</dd></div>
+          <div><dt>Woodsboro</dt><dd>North on Route 194</dd></div>
+          <div><dt>Thurmont</dt><dd>East on Route 77 through Detour</dd></div>
+          <div><dt>Middleburg</dt><dd>West on Middleburg Road</dd></div>
+        </dl>
+        <p class="fine">The drawing isn’t to scale. The live map loads from Google when you open it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap faq">
+      <h2>Good to know</h2>
+      <div>
+        <details open><summary>Where are you located?<Icon name="plus" /></summary><p>At {addressLine}, where Route 194 meets Middleburg Road.</p></details>
+        <details><summary>Do you offer carryout?<Icon name="plus" /></summary><p>Yes. You can eat in the dining room or take your food with you.</p></details>
+        <details><summary>How can I place an order?<Icon name="plus" /></summary><p>Order at the counter, or call <a href={tel}>{phone.display}</a>. There’s also a listing on <a href={links.uberEats} target="_blank" rel="noopener">Uber Eats</a>.</p></details>
+        <details><summary>Where can I find the menu?<Icon name="plus" /></summary><p>The <a href={url('/menu/')}>menu page</a> has the full list with prices. For the soup of the day, call or check <a href={links.facebook} target="_blank" rel="noopener">Facebook</a>.</p></details>
+        <details><summary>What can I find in the store?<Icon name="plus" /></summary><p>Milk, eggs, cheese, local honey, cold drinks, snacks, ice, propane and more. <a href={url('/the-store/')}>The store page</a> has the rundown. Call ahead if you need one thing in particular.</p></details>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .top { background: var(--yellow); }
+  .top-in { display: grid; grid-template-columns: 7fr 5fr; gap: 32px clamp(32px, 6vw, 96px); align-items: center; padding-block: clamp(32px, 4vw, 56px); }
+  .top h1 { max-width: 8em; }
+  .addr { font: 600 clamp(1.375rem, 1.1rem + 1vw, 1.875rem)/1.35 var(--display); color: var(--navy-deep); margin-block: 20px 24px; user-select: all; }
+  .maps { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 16px; }
+  .maps .link { padding: 0; border: 0; background: none; color: var(--navy-deep); }
+
+  .hours-in { display: grid; grid-template-columns: 1fr 1fr; gap: 56px clamp(40px, 8vw, 128px); }
+  .hours h2 { margin-bottom: 8px; }
+  .now { font-weight: 600; color: var(--navy); margin-bottom: 16px; min-height: 29px; }
+  .now :global([data-state='open'] .dot) { background: #1f7a43; border-color: #1f7a43; }
+  .fine { font-size: 1rem; color: var(--ink-2); margin-top: 16px; }
+  .carry p { font-size: 1.25rem; line-height: 1.55; }
+  .carry a { text-underline-offset: 4px; }
+  .carry dl { margin-block: 20px 12px; }
+  .carry dl div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; padding-block: 10px; border-bottom: 1px solid var(--rule); }
+  .carry dt, .from dt { font-weight: 600; color: var(--navy); }
+
+  .map-sec { background: var(--sky); padding-block: var(--section); }
+  .map-in { display: grid; grid-template-columns: 7fr 4fr; gap: 40px clamp(40px, 6vw, 96px); align-items: center; }
+  .gmap { position: relative; border-radius: var(--radius); }
+  .gmap .btn { position: absolute; right: 16px; bottom: 16px; }
+  .gmap :global(iframe) { display: block; width: 100%; aspect-ratio: 640 / 560; border: 0; border-radius: var(--radius); }
+  .from { margin-top: 16px; }
+  .from div { padding-block: 10px; border-bottom: 1px solid var(--rule); }
+
+  .faq { display: grid; grid-template-columns: 4fr 8fr; gap: 24px clamp(32px, 6vw, 96px); }
+  details { border-bottom: 1px solid var(--rule); }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding-block: 12px; font: 600 1.25rem/1.35 var(--display); color: var(--navy); cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary .icon { transition: transform 0.3s var(--ease); }
+  details[open] summary .icon { transform: rotate(45deg); }
+  details p { padding: 0 40px 24px 0; max-width: 38em; }
+  details a { text-underline-offset: 4px; }
+
+  @media (max-width: 899px) {
+    .top-in, .hours-in, .map-in, .faq { grid-template-columns: minmax(0, 1fr); }
+    .gmap .btn { position: static; width: 100%; margin-top: 12px; }
+  }
+</style>

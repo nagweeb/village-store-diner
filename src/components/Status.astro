@@ -1,0 +1,13 @@
+---
+// Open or closed. Filled in by src/scripts/site.ts; the text here is the no-script fallback.
+interface Props { class?: string }
+---
+
+<span class:list={['status', Astro.props.class]} data-status data-state="unknown"><span class="dot" aria-hidden="true"></span><span data-status-text>Closed Sundays</span></span>
+
+<style>
+  .status { display: inline-flex; align-items: center; gap: 8px; }
+  .dot { flex: none; width: 10px; height: 10px; border-radius: 50%; border: 2px solid currentColor; }
+  .status[data-state='open'] .dot { background: #58c27d; border-color: #58c27d; }
+  .status[data-state='unknown'] .dot, .status[data-state='holiday'] .dot { display: none; }
+</style>

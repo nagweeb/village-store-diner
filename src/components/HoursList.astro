@@ -1,0 +1,24 @@
+---
+// Grouped by default ("Monday to Thursday"); `full` lists all seven days and marks today.
+import { cap, grouped, range } from '../lib/hours';
+import { hours } from '../lib/site';
+interface Props { full?: boolean }
+const order = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
+const rows = Astro.props.full
+  ? order.map((d) => ({ label: cap(d), text: range(hours.week[d]), day: d }))
+  : grouped(hours.week).map((g) => ({ ...g, day: undefined }));
+---
+
+<dl class:list={['hours-list', { full: Astro.props.full }]}>
+  {rows.map((r) => (
+    <div data-day={r.day}><dt>{r.label}</dt><dd>{r.text}</dd></div>
+  ))}
+</dl>
+
+<style>
+  div { display: flex; justify-content: space-between; gap: 16px; padding-block: 2px; max-width: 26em; }
+  dd { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .full div { max-width: none; padding: 10px 12px; margin-inline: -12px; border-bottom: 1px solid var(--rule); }
+  .full div:last-child { border-bottom: 0; }
+  .full div[data-today] { background: var(--yellow); color: var(--navy-deep); font-weight: 600; border-radius: 6px; border-color: transparent; }
+</style>

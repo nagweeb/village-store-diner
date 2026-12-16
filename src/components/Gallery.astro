@@ -1,0 +1,103 @@
+---
+// Photo album with a keyboard-friendly viewer. Without scripts each photo links to its large file.
+import { getImage } from 'astro:assets';
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+import { photo } from '../lib/site';
+interface Props { photos: { name: string; alt: string; caption: string; ratio: string; area: string; position?: string }[] }
+const photos = await Promise.all(Astro.props.photos.map(async (p) => {
+  const src = photo(p.name);
+  const big = await getImage({ src, width: Math.min(1500, src.width), format: 'webp', quality: 72 });
+  return { ...p, big: big.src, w: big.attributes.width, h: big.attributes.height };
+}));
+---
+
+<ul class="album" data-album>
+  {photos.map((p) => (
+    <li class="zoom" style={`grid-area:${p.area}`}>
+      <a href={p.big} data-caption={p.caption} data-alt={p.alt} data-w={p.w} data-h={p.h} aria-label={`View larger photo: ${p.caption}`}>
+        <Photo name={p.name} alt={p.alt} ratio={p.ratio} position={p.position} sizes="(max-width: 699px) 48vw, 40vw" />
+      </a>
+    </li>
+  ))}
+</ul>
+
+<dialog class="viewer on-dark" aria-label="Photo viewer" data-viewer>
+  <figure><img alt="" data-v-img /><figcaption aria-live="polite" data-v-cap></figcaption></figure>
+  <div class="controls">
+    <button type="button" aria-label="Previous photo" data-v-prev><Icon name="back" size={24} /></button>
+    <span data-v-count></span>
+    <button type="button" aria-label="Next photo" data-v-next><Icon name="arrow" size={24} /></button>
+    <button type="button" class="shut" data-v-close><Icon name="close" size={24} />Close</button>
+  </div>
+</dialog>
+
+<script>
+  const q = <T extends Element>(s: string) => document.querySelector<T>(s)!;
+  const viewer = q<HTMLDialogElement>('[data-viewer]');
+  const img = q<HTMLImageElement>('[data-v-img]');
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-album] a')];
+  let at = 0;
+  function show(i: number) {
+    at = (i + links.length) % links.length;
+    const a = links[at];
+    img.width = Number(a.dataset.w);
+    img.height = Number(a.dataset.h);
+    img.src = a.href;
+    img.alt = a.dataset.alt!;
+    q('[data-v-cap]').textContent = a.dataset.caption!;
+    q('[data-v-count]').textContent = `${at + 1} of ${links.length}`;
+  }
+  links.forEach((a, i) =>
+    a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      show(i);
+      viewer.showModal();
+      document.documentElement.style.overflow = 'hidden';
+    }),
+  );
+  q('[data-v-prev]').addEventListener('click', () => show(at - 1));
+  q('[data-v-next]').addEventListener('click', () => show(at + 1));
+  q('[data-v-close]').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', (e) => e.target === viewer && viewer.close());
+  viewer.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(at - 1);
+    if (e.key === 'ArrowRight') show(at + 1);
+  });
+  viewer.addEventListener('close', () => {
+    document.documentElement.style.overflow = '';
+    links[at].focus();
+  });
+  let x = 0;
+  viewer.addEventListener('touchstart', (e) => (x = e.touches[0].clientX), { passive: true });
+  viewer.addEventListener('touchend', (e) => {
+    const d = e.changedTouches[0].clientX - x;
+    if (Math.abs(d) > 50) show(at + (d < 0 ? 1 : -1));
+  });
+</script>
+
+<style>
+  .album { display: grid; gap: 12px; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .album a { display: block; height: 100%; border-radius: var(--radius); }
+  .album :global(.photo), .album :global(.photo img) { height: 100%; }
+  @media (max-width: 699px) {
+    .album { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .album li { grid-area: auto !important; }
+    .album li:nth-child(3n + 1) { grid-column: 1 / -1 !important; }
+  }
+
+  .viewer {
+    width: 100%; height: 100dvh; max-width: none; max-height: none; padding: 16px; border: 0; background: rgb(14 29 67 / 0.97); color: #fff;
+    opacity: 0; transition: opacity 0.25s var(--ease), display 0.25s allow-discrete, overlay 0.25s allow-discrete;
+  }
+  .viewer[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 16px; opacity: 1; }
+  @starting-style { .viewer[open] { opacity: 0; } }
+  .viewer figure { min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; pointer-events: none; }
+  .viewer img { min-height: 0; max-width: min(100%, 1200px); max-height: calc(100% - 44px); width: auto; height: auto; object-fit: contain; border-radius: 4px; }
+  .controls { display: flex; align-items: center; justify-content: center; gap: 8px; font-variant-numeric: tabular-nums; }
+  .controls span { min-width: 72px; text-align: center; }
+  .controls button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 48px; min-height: 48px; border: 0; background: none; color: #fff; font-weight: 600; border-radius: 6px; }
+  .controls button:hover { background: rgb(255 255 255 / 0.12); }
+  .shut { margin-left: 16px; padding-inline: 12px; }
+</style>
