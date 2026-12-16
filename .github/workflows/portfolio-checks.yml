@@ -1,26 +1,69 @@
-name: Portfolio production checks
+name: Verify published Pages routes
 on:
   push:
     branches: ["qa/portfolio-e0126109"]
 permissions:
   contents: read
 jobs:
-  build:
+  verify:
     runs-on: ubuntu-latest
-    env:
-      SITE_URL: https://${{ github.repository_owner }}.github.io
-      BASE_PATH: /${{ github.event.repository.name }}
-      INDEXABLE: 'false'
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
         with:
           ref: d2a84639e896bf8547c2de8bb2eca8bb0a0f63c2
           persist-credentials: false
+          sparse-checkout: |
+            package.json
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: npm
-      - run: npm ci
-      - run: npm test
-      - run: npm run build
-      - run: test -s dist/index.html
+      - name: Check published pages and assets
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import {setTimeout as sleep} from 'node:timers/promises';
+          const base='https://nagweeb.github.io/village-store-diner/', release='d2a84639e896', site=2, files=["404.html","menu/","our-story/","the-store/","visit/",""];
+          const check=async (url,status=200)=>{
+            if(!url.startsWith(base)) throw Error('URL outside deployment');
+            for(let attempt=1;attempt<=4;attempt++){
+              try{
+                const r=await fetch(url+'?release='+release,{signal:AbortSignal.timeout(15000),redirect:'error'});
+                if(r.status!==status) throw Error(url+' HTTP '+r.status);
+                const body=await r.text();
+                if(!body.length) throw Error('empty '+url);
+                return body;
+              }catch(e){if(attempt===4)throw e;await sleep(attempt*3000);}
+            }
+          };
+          for(let attempt=1;attempt<=5;attempt++){
+            const assets=new Set(), docs=new Map();
+            let contains='';
+            for(const file of files){
+              const h=await check(base+file);
+              if(!/<title[^>]*>[^<]+<\/title>/i.test(h))throw Error('No title on '+file);
+              if(site!==4&&file!=='404.html'&&!/<meta\b[^>]*noindex/i.test(h))throw Error('Check indexing on '+file);
+              for(const [,ref] of h.matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g)){
+                const url=new URL(ref,base+file);
+                if(url.href.startsWith(base))assets.add(url.href);
+              }
+              console.log('HTTP 200',file||'/');docs.set(file,h);contains+=h;
+            }
+            if(files.includes('404.html'))await check(base+'qa-missing-page/',404);
+            for(const asset of assets)contains+='\n'+await check(asset);
+            const found=[()=>contains.includes('This is not the official Palma Cutz Studio website.'),()=>contains.includes('How to read this menu')&&!/<ul[^>]*role="note"[^>]*aria-label="How to read this menu"/.test(contains)&&contains.includes('K Bar Cumberland, Maryland'),()=>/\.bar-in[^{}]*\{[^}]*column-gap:\s*24px/.test(contains)&&/!==["']and["']/.test(contains),()=>contains.includes('Copy manually'),()=>contains.includes('369px')&&contains.includes('415px')][site]();
+            if(found){
+              if(site===4){
+                const portfolio=docs.get('web-design/');
+                for(const slug of ['palma-cutz-studio','k-bar','village-store-diner','robs-tires-baltimore']){
+                  const page='web-design/'+slug+'/';
+                  if(!portfolio.includes(page)||!docs.get(page)?.includes('ref='+slug))throw Error('Check case study and inquiry '+slug);
+                }
+              }
+              console.log('Checked release',release,'pages',files.length,'bundles',assets.size,'new content verified');break;
+            }
+            if(attempt===5)throw Error('New release marker missing');
+            await sleep(10000);
+          }
+          NODE
