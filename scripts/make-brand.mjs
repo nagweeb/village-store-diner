@@ -51,10 +51,10 @@ await sharp(Buffer.from(icon(mark, 16)), { density: 300 }).resize(48).png().toFi
 for (const [n, s] of [['apple-touch-icon', 180], ['icon-192', 192], ['icon-512', 512]])
   await sharp(Buffer.from(icon(mark, 25)), { density: 600 }).resize(s).png().toFile(file(`public/${n}.png`));
 
-// Social image: the griddle and the name
+// Social image: the French toast and the name
 const W = 1200, H = 630;
 const l1 = set(display, 'The Village', 72, 420, 104, -1), l2 = set(display, 'Store', 72, 526, 104, -1);
 const la = set(italic, '&', l2.x + 24, 526, 106), l3 = set(display, 'Diner', la.x + 20, 526, 104, -1);
-const over = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#1a1712" stop-opacity=".96"/><stop offset=".38" stop-color="#1a1712" stop-opacity=".8"/><stop offset=".72" stop-color="#1a1712" stop-opacity="0"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#g)"/><path d="${l1.d}${l2.d}${l3.d}" fill="#F7F3E9"/><path d="${la.d}" fill="#B79A62"/><path d="${set(roman, 'Keymar, Maryland', 76, 96, 28, 0.3).d}" fill="#F7F3E9"/></svg>`;
-await sharp(file('src/assets/photos/hero.jpg')).resize(1500).extract({ left: 120, top: 120, width: W, height: H }).composite([{ input: Buffer.from(over) }]).jpeg({ quality: 86, mozjpeg: true }).toFile(file('public/social.jpg'));
+const over = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#1a1712" stop-opacity=".7"/><stop offset=".38" stop-color="#1a1712" stop-opacity=".5"/><stop offset=".6" stop-color="#1a1712" stop-opacity="0"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#g)"/><path d="${l1.d}${l2.d}${l3.d}" fill="#F7F3E9"/><path d="${la.d}" fill="#B79A62"/><path d="${set(roman, 'Keymar, Maryland', 76, 96, 28, 0.3).d}" fill="#F7F3E9"/></svg>`;
+await sharp(file('src/assets/photos/hero.jpg')).resize(1400).extract({ left: 160, top: 90, width: W, height: H }).composite([{ input: Buffer.from(over) }]).jpeg({ quality: 86, mozjpeg: true }).toFile(file('public/social.jpg'));
 console.log('brand files written');

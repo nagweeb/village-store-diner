@@ -14,12 +14,10 @@ const groups = [{ id: 'all', label: 'Everything' }, ...menu.groups];
 
 // One photograph beside the dishes it belongs to
 const pictures: Record<string, { name: string; alt: string; caption: string; ratio: string; position?: string }> = {
-  breakfast: { name: 'breakfast-scrapple', alt: 'Two fried eggs with crisp scrapple, home fries and toast', caption: 'Eggs with scrapple', ratio: '4/3', position: '50% 70%' },
-  deli: { name: 'club', alt: 'Club sandwich stacked with deli meat, lettuce and tomato', caption: 'The club', ratio: '4/3' },
+  breakfast: { name: 'french-toast', alt: 'Three slices of French toast in syrup on a brown-rimmed diner plate', caption: 'French toast', ratio: '4/3' },
   hot: { name: 'bacon-cheeseburger', alt: 'Bacon cheeseburger with melted cheese on a bun', caption: 'Bacon cheeseburger', ratio: '1/1', position: '50% 60%' },
   subs: { name: 'steak-and-cheese', alt: 'Steak and cheese sub with a side of curly fries', caption: 'Steak & cheese with curly fries', ratio: '4/3' },
   chicken: { name: 'fried-chicken', alt: 'Golden fried chicken pieces on a plate', caption: 'Fried chicken', ratio: '4/3' },
-  soups: { name: 'chef-salad', alt: 'Chef salad with cheddar, bacon, tomato and egg', caption: 'Chef salad', ratio: '3/2' },
 };
 ---
 
@@ -35,28 +33,22 @@ const pictures: Record<string, { name: string; alt: string; caption: string; rat
   </div>
 
   <div data-menu>
-    <div class="wrap tools no-print">
-      <form class="find" role="search" data-search-form>
-        <label class="sr-only" for="q">Search the menu</label>
-        <Icon name="search" />
-        <input id="q" name="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="Search, like turkey or fries" data-search />
-        <button type="button" aria-label="Clear search" data-clear hidden><Icon name="close" /></button>
-      </form>
-      <div class="show" role="group" aria-label="Show">
-        {groups.map((g) => (
-          <button type="button" data-group={g.id} aria-pressed={g.id === 'all' ? 'true' : 'false'}>{g.label}</button>
-        ))}
+    <div class="bar no-print" data-bar>
+      <div class="wrap bar-in">
+        <div class="show" role="group" aria-label="Show">
+          {groups.map((g) => (
+            <button type="button" data-group={g.id} aria-pressed={g.id === 'all' ? 'true' : 'false'}>{g.label}</button>
+          ))}
+        </div>
+        <form class="find" role="search" data-search-form>
+          <label class="sr-only" for="q">Search the menu</label>
+          <Icon name="search" />
+          <input id="q" name="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="Search the menu" data-search />
+          <button type="button" aria-label="Clear search" data-clear hidden><Icon name="close" /></button>
+        </form>
       </div>
-      <p class="count" role="status" aria-live="polite" data-count></p>
     </div>
-
-    <nav class="cats no-print" aria-label="Menu sections" data-cats>
-      <ul class="wrap">
-        {sections.map((s) => (
-          <li data-cat-link={s.id}><a href={`#${s.id}`}>{s.label}</a></li>
-        ))}
-      </ul>
-    </nav>
+    <p class="wrap count no-print" role="status" aria-live="polite" data-count></p>
 
     <div class="wrap card" data-card>
       {sections.map((s) => {
@@ -108,28 +100,22 @@ const pictures: Record<string, { name: string; alt: string; caption: string; rat
   .print-only { display: none; }
   .top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 48px; padding-block: clamp(32px, 4vw, 60px) 28px; }
 
-  .tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 48px; padding-bottom: 20px; }
-  .find { flex: 0 1 340px; display: flex; align-items: center; gap: 12px; height: 48px; border-bottom: 1px solid var(--espresso); }
-  .find:focus-within { border-color: var(--forest); box-shadow: 0 1px 0 var(--forest); }
+  .bar { position: sticky; top: calc(var(--header) - 1px); z-index: 10; background: var(--cream); border-block: 1px solid var(--rule); }
+  .bar-in { display: flex; align-items: center; justify-content: space-between; gap: 0 40px; }
+  .show { display: flex; gap: clamp(20px, 2.6vw, 40px); }
+  .show button { min-height: 60px; padding: 2px 0 0; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; font-size: 1rem; white-space: nowrap; color: var(--ink-2); transition: color 0.25s var(--ease), border-color 0.25s var(--ease); }
+  .show button:hover { color: var(--forest); }
+  .show button:focus-visible { outline-offset: -4px; }
+  .show button[aria-pressed='true'] { color: var(--forest); font-weight: 600; border-bottom-color: var(--gold); }
+  .find { flex: 0 1 240px; display: flex; align-items: center; gap: 12px; height: 60px; }
+  .find:focus-within { box-shadow: inset 0 -2px 0 var(--forest); }
   .find input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; border-radius: 0; background: none; outline: none; }
   .find input::placeholder { color: var(--ink-2); opacity: 1; }
   .find button { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -12px; border: 0; background: none; }
-  .show { display: flex; flex-wrap: wrap; gap: 4px; }
-  .show button { min-height: 40px; padding: 0 14px; border: 0; border-radius: var(--radius); background: none; font-size: 0.9375rem; font-weight: 500; color: var(--ink-2); transition: color 0.25s var(--ease), background-color 0.25s var(--ease); }
-  .show button:hover { color: var(--forest); }
-  .show button[aria-pressed='true'] { background: var(--forest); color: var(--cream); }
-  .count { flex-basis: 100%; font-size: 0.9375rem; color: var(--ink-2); }
+  .count { padding-top: 28px; font-size: 0.9375rem; color: var(--ink-2); }
   .count:empty { display: none; }
 
-  .cats { position: sticky; top: calc(var(--header) - 1px); z-index: 10; background: var(--cream); border-block: 1px solid var(--rule); }
-  .cats ul { display: flex; justify-content: space-between; gap: 24px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
-  .cats ul::-webkit-scrollbar { display: none; }
-  .cats a { display: flex; align-items: center; min-height: 52px; border-block: 2px solid transparent; font-size: 0.9375rem; white-space: nowrap; text-decoration: none; color: var(--ink-2); transition: color 0.25s var(--ease), border-color 0.25s var(--ease); }
-  .cats a:hover { color: var(--forest); }
-  .cats a:focus-visible { outline-offset: -4px; }
-  .cats a[aria-current] { color: var(--forest); font-weight: 600; border-bottom-color: var(--gold); }
-
-  .card { padding-bottom: var(--section); scroll-margin-top: 28px; }
+  .card { padding-bottom: var(--section); overflow-anchor: none; scroll-margin-top: 28px; }
   .cat { display: grid; grid-template-columns: 4fr 8fr; gap: 20px clamp(40px, 6vw, 104px); padding-block: clamp(40px, 5vw, 76px); scroll-margin-top: 28px; }
   .cat + .cat { border-top: 1px solid var(--rule); }
   .cat h2 { font-size: clamp(1.875rem, 1.5rem + 1.4vw, 2.75rem); }
@@ -147,11 +133,12 @@ const pictures: Record<string, { name: string; alt: string; caption: string; rat
   @media (max-width: 1099px) { .dishes { columns: 1; } }
   @media (max-width: 899px) {
     .top { padding-block: 28px 12px; }
-    .find { flex-basis: 100%; }
-    .tools { padding-bottom: 12px; gap: 4px; }
-    .show { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-block: 8px; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); width: 100vw; }
-    .show button { white-space: nowrap; min-height: 44px; }
-    .cats ul { justify-content: flex-start; }
+    /* The search row slides under the header, the sections stay */
+    .bar { top: calc(var(--header) - 53px); }
+    .bar-in { flex-direction: column-reverse; align-items: stretch; }
+    .find { flex: none; height: 52px; border-bottom: 1px solid var(--rule); }
+    .show { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+    .show button { min-height: 52px; }
     .cat { grid-template-columns: minmax(0, 1fr); gap: 12px; }
     .cat > header { display: contents; }
     .cat header > p { margin-top: -4px; }

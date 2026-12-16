@@ -101,7 +101,7 @@
       "variations": [],
       "available": true,
       "featured": true,
-      "image": "breakfast-scrapple",
+      "image": "two-eggs",
       "verification": "online-2026-12"
     },
     {
@@ -257,7 +257,7 @@
       "variations": [],
       "available": true,
       "featured": false,
-      "image": "club",
+      "image": null,
       "verification": "online-2026-12"
     },
     {
@@ -917,7 +917,7 @@
       "variations": [],
       "available": true,
       "featured": false,
-      "image": "chef-salad",
+      "image": null,
       "verification": "online-2026-12"
     },
     {

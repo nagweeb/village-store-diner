@@ -48,7 +48,7 @@ The open or closed indicator always uses Keymar time. On major holidays with no 
 
 **Phone, address and links:** the same file. Every page reads from it.
 
-**Photos:** replace a file in `src/assets/photos`, keeping its name. The build makes the smaller sizes and modern formats. Update the `alt` text where the photo is used. Food is in warm color and the building is in a brown-toned black and white, so treat new photos the same way. `hero.jpg` is the wide home page photo and `hero-tall.jpg` is the phone crop.
+**Photos:** replace a file in `src/assets/photos`, keeping its name. The build makes the smaller sizes and modern formats. Update the `alt` text where the photo is used. Food is in warm color on a dark counter and the building is in a brown-toned black and white, so treat new photos the same way. `hero.jpg` is the wide home page photo and `hero-tall.jpg` is the phone crop.
 
 **Wordmark and icons:** drawn by `scripts/make-brand.mjs` from Libre Caslon. Run `node scripts/make-brand.mjs` to rebuild `src/data/brand.json`, the icons and the social image.
 

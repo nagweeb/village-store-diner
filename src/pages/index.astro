@@ -12,11 +12,11 @@ const { address: a, links, phone } = business;
 
 // The opening photograph: one crop for wide screens, a closer one for phones
 const set = (name: string, widths: number[], format: 'avif' | 'webp' | 'jpg') => getImage({ src: photo(name), widths, format, quality: 66 });
-const wide = [1000, 1400, 2048], tall = [500, 800];
+const wide = [1100, 1600, 2200, 3048], tall = [640, 900, 1260];
 const [wa, ww, wj, ta, tw] = await Promise.all([set('hero', wide, 'avif'), set('hero', wide, 'webp'), set('hero', wide, 'jpg'), set('hero-tall', tall, 'avif'), set('hero-tall', tall, 'webp')]);
-const phones = '(max-width: 699px) and (orientation: portrait)';
+const phones = '(max-width: 899px) and (orientation: portrait)';
 
-const toast = item('breakfast-french-toast'), burger = item('hot-bacon-cheeseburger'), reuben = item('hot-reuben');
+const eggs = item('breakfast-two-eggs-and-choice-of-meat'), burger = item('hot-bacon-cheeseburger'), reuben = item('hot-reuben');
 const price = (p: number | null) => (p === null ? 'Call for price' : money(p));
 ---
 
@@ -28,11 +28,11 @@ const price = (p: number | null) => (p === null ? 'Call for price' : money(p));
 >
   <section class="hero on-dark">
     <picture>
-      <source media={phones} type="image/avif" srcset={ta.srcSet.attribute} sizes="110vw" />
-      <source media={phones} type="image/webp" srcset={tw.srcSet.attribute} sizes="110vw" />
-      <source type="image/avif" srcset={wa.srcSet.attribute} sizes="max(100vw, 160vh)" />
-      <source type="image/webp" srcset={ww.srcSet.attribute} sizes="max(100vw, 160vh)" />
-      <img src={wj.src} srcset={wj.srcSet.attribute} sizes="max(100vw, 160vh)" width="2048" height="1172" alt="Eggs and bacon frying on the diner’s flat-top griddle" fetchpriority="high" />
+      <source media={phones} type="image/avif" srcset={ta.srcSet.attribute} sizes="max(100vw, 56vh)" />
+      <source media={phones} type="image/webp" srcset={tw.srcSet.attribute} sizes="max(100vw, 56vh)" />
+      <source type="image/avif" srcset={wa.srcSet.attribute} sizes="max(100vw, 170vh)" />
+      <source type="image/webp" srcset={ww.srcSet.attribute} sizes="max(100vw, 170vh)" />
+      <img src={wj.src} srcset={wj.srcSet.attribute} sizes="max(100vw, 170vh)" width="3048" height="1666" alt="French toast in syrup with bacon on a brown-rimmed diner plate" fetchpriority="high" />
     </picture>
     <div class="wrap hero-in">
       <h1><span>The Village</span> <span>Store <i class="amp">&</i> Diner</span></h1>
@@ -62,8 +62,8 @@ const price = (p: number | null) => (p === null ? 'Call for price' : money(p));
         <a class="link" href={url('/menu/')}><span>Read the full menu</span><Icon name="arrow" /></a>
       </div>
       <div class="d-a">
-        <Plate name="french-toast" alt="Three slices of French toast in syrup on a brown-rimmed diner plate" ratio="3/2" sizes="(max-width: 899px) 100vw, 58vw" />
-        <div class="cap"><h3>{toast.name}</h3><p>{price(toast.price)}</p></div>
+        <Plate name="two-eggs" alt="Two eggs with bacon, home fries and toast" ratio="3/2" position="50% 80%" sizes="(max-width: 899px) 100vw, 58vw" />
+        <div class="cap"><h3>{eggs.name}</h3><p>{price(eggs.price)}</p></div>
       </div>
       <div class="d-b">
         <Plate name="bacon-cheeseburger" alt="Bacon cheeseburger with melted American cheese, tomato and pickles" ratio="4/5" position="50% 60%" sizes="(max-width: 899px) 70vw, 33vw" />
@@ -80,7 +80,7 @@ const price = (p: number | null) => (p === null ? 'Call for price' : money(p));
     <div class="wrap both-in">
       <h2 class="reveal">Sit down for eggs, leave with the milk</h2>
       <a class="side diner" href={url('/menu/')}>
-        <Plate name="two-eggs" alt="Eggs, bacon, home fries and toast on a steel counter" ratio="4/3" position="50% 40%" sizes="(max-width: 899px) 100vw, 52vw" />
+        <Plate name="fried-chicken" alt="Golden fried chicken on a brown-rimmed plate" ratio="4/3" position="50% 35%" sizes="(max-width: 899px) 100vw, 52vw" />
         <h3>The diner</h3>
         <p>Order at the counter and take a table, or have it boxed to go. Breakfast, subs, fried chicken and a soup that changes with the day.</p>
         <span class="link"><span>See what’s cooking</span><Icon name="arrow" /></span>
@@ -124,15 +124,12 @@ const price = (p: number | null) => (p === null ? 'Call for price' : money(p));
 <style>
   .hero { position: relative; isolation: isolate; overflow: hidden; display: flex; height: calc(100svh - 28px - var(--bar)); min-height: 560px; max-height: 1120px; background: var(--night); color: var(--cream); }
   .hero picture { position: absolute; inset: 0; z-index: -2; }
-  .hero img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; transform-origin: 60% 60%; animation: settle 2.4s var(--ease) both; }
-  @keyframes settle { from { transform: scale(1.045); } }
-  .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 72% 92% at 0 100%, rgb(26 23 18 / 0.96) 30%, rgb(26 23 18 / 0.78) 58%, transparent), linear-gradient(to top, rgb(26 23 18 / 0.92), rgb(26 23 18 / 0.5) 26%, transparent 46%), linear-gradient(rgb(26 23 18 / 0.72), transparent 22%); }
+  .hero img { width: 100%; height: 100%; object-fit: cover; object-position: 78% 45%; transform-origin: 65% 45%; animation: settle 1.6s var(--ease) both; }
+  @keyframes settle { from { transform: scale(1.03); } }
+  .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 58% 70% at 8% 100%, rgb(24 21 17 / 0.9) 40%, transparent), linear-gradient(to top, rgb(24 21 17 / 0.95), rgb(24 21 17 / 0.6) 20%, transparent 38%), linear-gradient(rgb(24 21 17 / 0.85), transparent 20%); }
   .hero-in { display: flex; flex-direction: column; justify-content: flex-end; padding-block: 120px clamp(28px, 4.4vw, 64px); }
-  .hero h1 { color: inherit; font-size: clamp(3.125rem, 8.6vw, 9rem); line-height: 0.94; letter-spacing: -0.03em; }
-  .hero h1 span { display: block; animation: rise 1.1s var(--ease) both 0.1s; }
-  .hero h1 span + span { animation-delay: 0.2s; }
-  .hero-foot { animation: rise 1.1s var(--ease) both 0.34s; }
-  @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+  .hero h1 { color: inherit; font-size: clamp(3.125rem, 7.8vw, 8.5rem); line-height: 0.94; letter-spacing: -0.03em; }
+  .hero h1 span { display: block; }
   .hero-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; margin-top: clamp(20px, 2.6vw, 40px); padding-top: clamp(20px, 2vw, 28px); border-top: 1px solid rgb(247 243 233 / 0.35); }
   .hero-foot p { font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.3125rem); line-height: 1.5; max-width: 27em; }
 
@@ -190,9 +187,6 @@ const price = (p: number | null) => (p === null ? 'Call for price' : money(p));
     .store :global(.plate) { width: 78%; }
     .story :global(.plate) { margin-inline: calc(var(--bleed) * -1); }
     .story-in, .where-in { grid-template-columns: minmax(0, 1fr); }
-  }
-  @media (min-width: 1600px) {
-    .hero::after { background: radial-gradient(ellipse 82% 100% at 0 100%, rgb(26 23 18 / 0.96) 34%, rgb(26 23 18 / 0.74) 64%, transparent), linear-gradient(to top, rgb(26 23 18 / 0.92), transparent 40%), linear-gradient(rgb(26 23 18 / 0.72), transparent 22%); }
   }
   /* Tablets keep the paired photos */
   @media (min-width: 600px) and (max-width: 899px) {
