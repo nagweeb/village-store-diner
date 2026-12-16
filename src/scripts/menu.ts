@@ -19,7 +19,12 @@ const sections = $$<HTMLElement>('[data-cat]').map((el) => ({
 }));
 
 let group = 'all';
-const words = (s: string) => s.toLowerCase().replace(/[’']/g, '').split(/[\s,&]+/).filter(Boolean);
+function words(s: string) {
+  const terms = s.toLowerCase().replace(/[’']/g, '').split(/[\s,&]+/).filter(Boolean);
+  // A customer may type “and” where the printed menu uses an ampersand.
+  const keywords = terms.filter((word) => word !== 'and');
+  return keywords.length ? keywords : terms;
+}
 
 function render() {
   const terms = words(input.value);
@@ -46,7 +51,7 @@ function render() {
   }
   clear.hidden = !input.value;
   empty.hidden = shown > 0;
-  count.textContent = terms.length ? `${shown} ${shown === 1 ? 'item matches' : 'items match'}` : '';
+  count.textContent = terms.length || group !== 'all' ? `${shown} ${shown === 1 ? 'item matches' : 'items match'}` : '';
 }
 
 function save(push: boolean) {
@@ -67,25 +72,24 @@ function load() {
   render();
 }
 
-/** Changes the section. A reader deep in the list lands at its top, with the bar still under the pointer. */
-function choose(id: string) {
+/** Keep the first result within reach when filtering from the sticky bar. */
+function filter(push: boolean) {
   const past = () => layout.getBoundingClientRect().top - parseFloat(getComputedStyle(bar).top);
   const deep = past() < 0;
-  group = id;
   render();
-  save(true);
+  save(push);
   if (deep) scrollTo({ top: scrollY + past() + 2, behavior: 'instant' });
 }
 
-input.addEventListener('input', () => { render(); save(false); });
+input.addEventListener('input', () => { filter(false); });
 $('[data-search-form]').addEventListener('submit', (e) => { e.preventDefault(); input.blur(); });
 input.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && input.value) { input.value = ''; render(); save(false); }
+  if (e.key === 'Escape' && input.value) { input.value = ''; filter(false); }
 });
-clear.addEventListener('click', () => { input.value = ''; render(); save(false); input.focus(); });
-$('[data-reset]').addEventListener('click', () => { input.value = ''; group = 'all'; render(); save(true); input.focus(); });
+clear.addEventListener('click', () => { input.value = ''; filter(false); input.focus(); });
+$('[data-reset]').addEventListener('click', () => { input.value = ''; group = 'all'; filter(true); input.focus(); });
 for (const g of groups)
-  g.addEventListener('click', () => choose(g.dataset.group!));
+  g.addEventListener('click', () => { group = g.dataset.group!; filter(true); });
 addEventListener('popstate', load);
 $('[data-print]').addEventListener('click', () => print());
 
