@@ -4,7 +4,7 @@ import { mark } from '../data/brand.json';
 // Ploughed fields, drawn as clipped runs of parallel lines
 const fields = [
   { id: 'a', d: 'M34 72 252 60 240 208 30 232Z', rot: -6, gap: 9 },
-  { id: 'b', d: 'M420 34 486 30 466 196 404 190Z', rot: 78, gap: 9 },
+  { id: 'b', d: 'M432 34 490 30 470 152 424 146Z', rot: 78, gap: 9 },
   { id: 'c', d: 'M548 40 622 44 622 226 520 222Z', rot: 12, gap: 11 },
   { id: 'd', d: 'M30 362 238 350 228 396 150 440 34 436Z', rot: 32, gap: 10 },
   { id: 'e', d: 'M372 402 448 406 420 534 344 530Z', rot: -22, gap: 9 },
@@ -15,7 +15,7 @@ const lines = (gap: number) => Array.from({ length: Math.ceil(900 / gap) }, (_, 
 
 <svg viewBox="0 0 640 560" role="img" aria-labelledby="xr-title xr-desc" class="xmap">
   <title id="xr-title">Drawn map of the Keymar crossroads</title>
-  <desc id="xr-desc">The diner sits where Francis Scott Key Highway, Route 194, meets Middleburg Road. Taneytown is north, Woodsboro is south, Detour and Thurmont are west, and Middleburg and Union Bridge are east.</desc>
+  <desc id="xr-desc">The diner is on the northeast corner of Francis Scott Key Highway, Route 194, and Middleburg Road. Taneytown is north, Woodsboro is south, Detour and Thurmont are west, and Middleburg and Union Bridge are east.</desc>
   <defs>{fields.map((f) => <clipPath id={`f-${f.id}`}><path d={f.d} /></clipPath>)}</defs>
   <g class="fields">
     {fields.map((f) => {
@@ -30,7 +30,9 @@ const lines = (gap: number) => Array.from({ length: Math.ceil(900 / gap) }, (_, 
   <g class="road-edge"><path d="M352 -10C344 110 326 200 320 278S292 450 268 580" /><path d="M-10 306C110 300 210 288 320 278S540 284 650 298" /></g>
   <g class="road"><path d="M352 -10C344 110 326 200 320 278S292 450 268 580" /><path d="M-10 306C110 300 210 288 320 278S540 284 650 298" /></g>
   <g class="shield"><rect x="316" y="104" width="52" height="28" /><text x="342" y="125" text-anchor="middle">194</text><rect x="196" y="280" width="40" height="28" /><text x="216" y="301" text-anchor="middle">77</text></g>
-  <g class="seal"><circle cx="366" cy="226" r="31" /><circle cx="366" cy="226" r="27" class="ring" /><path d="M347 251 326 274 359 256Z" /><g transform="translate(348 208) scale(.36)"><path d={mark} class="sealamp" /></g></g>
+  {/* The building stands on the northeast corner, set back from both roads */}
+  <path class="store" transform="translate(9 0)" d="M350 238 394 234 396 256 352 260Z" />
+  <g class="seal" transform="translate(9 0)"><path d="M347 203Q364 218 373 246 382 218 399 203Z" /><circle cx="373" cy="184" r="31" /><circle cx="373" cy="184" r="27" class="ring" /><g transform="translate(355 166) scale(.36)"><path d={mark} class="sealamp" /></g></g>
   <g class="towns">
     <text x="306" y="44" text-anchor="end">Taneytown</text>
     <text x="256" y="540" text-anchor="end">Woodsboro</text>
@@ -57,7 +59,8 @@ const lines = (gap: number) => Array.from({ length: Math.ceil(900 / gap) }, (_, 
   .shield text { font-size: 18px; }
   .towns text { font-size: 21px; paint-order: stroke; stroke: var(--parchment); stroke-width: 8px; stroke-linejoin: round; }
   .towns .small { font-size: 18px; font-style: italic; fill: var(--ink-2); }
-  .seal circle:first-child, .seal > path { fill: var(--forest); stroke: none; }
+  .seal circle:not(.ring), .seal > path { fill: var(--forest); stroke: none; }
+  .store { fill: var(--cream); }
   .seal .ring { stroke: var(--gold); stroke-width: 1; }
   .seal .sealamp { fill: var(--cream); stroke: none; }
   .north path { fill: var(--espresso); }
