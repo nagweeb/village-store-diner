@@ -113,7 +113,7 @@
       "variations": [],
       "available": true,
       "featured": false,
-      "image": "big-platter",
+      "image": null,
       "verification": "online-2026-12"
     },
     {
@@ -209,7 +209,7 @@
       "variations": [],
       "available": true,
       "featured": false,
-      "image": "omelet",
+      "image": null,
       "verification": "online-2026-12"
     },
     {
@@ -473,7 +473,7 @@
       "variations": [],
       "available": true,
       "featured": false,
-      "image": "pulled-pork",
+      "image": null,
       "verification": "online-2026-12"
     },
     {
@@ -905,7 +905,7 @@
       "variations": [],
       "available": true,
       "featured": false,
-      "image": "soup-board",
+      "image": null,
       "verification": "online-2026-12"
     },
     {
@@ -1097,7 +1097,7 @@
       "variations": [],
       "available": true,
       "featured": false,
-      "image": "pumpkin-pie",
+      "image": null,
       "verification": "flyer-2026-11"
     }
   ]

@@ -16,9 +16,8 @@ const rows = Astro.props.full
 </dl>
 
 <style>
-  div { display: flex; justify-content: space-between; gap: 16px; padding-block: 2px; max-width: 26em; }
+  div { display: flex; justify-content: space-between; gap: 24px; }
   dd { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
-  .full div { max-width: none; padding: 10px 12px; margin-inline: -12px; border-bottom: 1px solid var(--rule); }
-  .full div:last-child { border-bottom: 0; }
-  .full div[data-today] { background: var(--yellow); color: var(--navy-deep); font-weight: 600; border-radius: 6px; border-color: transparent; }
+  .full div { padding-block: 10px; border-bottom: 1px solid var(--rule); color: var(--ink-2); }
+  .full div[data-today] { color: var(--forest); font-weight: 700; border-color: var(--gold); }
 </style>

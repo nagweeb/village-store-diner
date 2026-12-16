@@ -1,9 +1,0 @@
----
-// The brass key from the ribbon in the diner's own logo.
-import key from '../data/key-path.json';
-interface Props { class?: string }
----
-
-<svg class:list={['key', Astro.props.class]} viewBox={key.viewBox} aria-hidden="true" focusable="false">
-  <path d={key.d} fill="currentColor" fill-rule="evenodd"></path>
-</svg>

@@ -1,15 +1,14 @@
 ---
 // Fixed shortcuts on phones. body has matching bottom padding (--bar) so nothing is ever covered.
-import Icon from './Icon.astro';
 import { business, tel, url } from '../lib/site';
 interface Props { path: string }
 const { path } = Astro.props;
 ---
 
 <nav class="actionbar" aria-label="Quick actions">
-  <a href={url('/menu/')} aria-current={path === '/menu/' ? 'page' : undefined}><Icon name="menu" />Menu</a>
-  <a class="main" href={tel}><Icon name="phone" />Call</a>
-  <a href={business.links.directions} target="_blank" rel="noopener"><Icon name="route" />Directions</a>
+  <a href={url('/menu/')} aria-current={path === '/menu/' ? 'page' : undefined}>Menu</a>
+  <a href={business.links.directions} target="_blank" rel="noopener">Directions</a>
+  <a class="main" href={tel}>Call to order</a>
 </nav>
 
 <style>
@@ -17,11 +16,12 @@ const { path } = Astro.props;
   @media (max-width: 899px) {
     .actionbar {
       position: fixed; inset: auto 0 0; z-index: 25; height: var(--bar); padding-bottom: env(safe-area-inset-bottom, 0px);
-      display: grid; grid-template-columns: repeat(3, 1fr); background: var(--ivory); border-top: 1px solid var(--rule);
+      display: grid; grid-template-columns: 1fr 1fr 1.35fr; background: var(--cream); border-top: 1px solid var(--rule); view-transition-name: actionbar;
     }
-    a { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 1rem; font-weight: 600; color: var(--navy); text-decoration: none; }
+    a { display: flex; align-items: center; justify-content: center; font-size: 0.9375rem; font-weight: 600; color: var(--forest); text-decoration: none; }
+    a + a { border-left: 1px solid var(--rule); }
     a:focus-visible { outline-offset: -4px; }
-    .main { background: var(--red); color: #fff; }
-    .main:focus-visible { outline-color: #fff; }
+    .main { background: var(--forest); color: var(--cream); }
+    .main:focus-visible { outline-color: var(--cream); }
   }
 </style>

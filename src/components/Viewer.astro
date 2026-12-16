@@ -1,0 +1,76 @@
+---
+// Full-screen photo viewer for every <Plate view> on the page.
+import Icon from './Icon.astro';
+---
+
+<dialog class="viewer on-dark" aria-label="Photo viewer" data-viewer>
+  <figure><img alt="" data-v-img /><figcaption aria-live="polite" data-v-cap></figcaption></figure>
+  <div class="controls">
+    <button type="button" aria-label="Previous photo" data-v-prev><Icon name="back" size={22} /></button>
+    <span data-v-count></span>
+    <button type="button" aria-label="Next photo" data-v-next><Icon name="arrow" size={22} /></button>
+    <button type="button" class="shut" data-v-close>Close</button>
+  </div>
+</dialog>
+
+<script>
+  const q = <T extends Element>(s: string) => document.querySelector<T>(s)!;
+  const viewer = q<HTMLDialogElement>('[data-viewer]');
+  const img = q<HTMLImageElement>('[data-v-img]');
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('a[data-view]')];
+  let at = 0;
+  function show(i: number) {
+    at = (i + links.length) % links.length;
+    const a = links[at];
+    img.width = Number(a.dataset.w);
+    img.height = Number(a.dataset.h);
+    img.src = a.href;
+    img.alt = a.querySelector('img')!.alt;
+    q('[data-v-cap]').textContent = a.dataset.view!;
+    q('[data-v-count]').textContent = `${at + 1} of ${links.length}`;
+  }
+  links.forEach((a, i) =>
+    a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      show(i);
+      viewer.showModal();
+      document.documentElement.style.overflow = 'hidden';
+    }),
+  );
+  q('[data-v-prev]').addEventListener('click', () => show(at - 1));
+  q('[data-v-next]').addEventListener('click', () => show(at + 1));
+  q('[data-v-close]').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', (e) => e.target === viewer && viewer.close());
+  viewer.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(at - 1);
+    if (e.key === 'ArrowRight') show(at + 1);
+  });
+  viewer.addEventListener('close', () => {
+    document.documentElement.style.overflow = '';
+    links[at].focus();
+  });
+  let x = 0;
+  viewer.addEventListener('touchstart', (e) => (x = e.touches[0].clientX), { passive: true });
+  viewer.addEventListener('touchend', (e) => {
+    const d = e.changedTouches[0].clientX - x;
+    if (Math.abs(d) > 50) show(at + (d < 0 ? 1 : -1));
+  });
+</script>
+
+<style>
+  .viewer {
+    width: 100%; height: 100dvh; max-width: none; max-height: none; padding: 24px 16px 16px; border: 0; background: var(--night); color: var(--cream);
+    opacity: 0; transition: opacity 0.35s var(--ease), display 0.35s allow-discrete, overlay 0.35s allow-discrete;
+  }
+  .viewer[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 16px; opacity: 1; }
+  @starting-style { .viewer[open] { opacity: 0; } }
+  figure { min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; pointer-events: none; }
+  img { min-height: 0; max-width: min(100%, 1280px); max-height: calc(100% - 40px); width: auto; height: auto; object-fit: contain; }
+  figcaption { font-family: var(--serif); }
+  .controls { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+  .controls span { min-width: 72px; text-align: center; }
+  .controls button { display: inline-flex; align-items: center; justify-content: center; min-width: 48px; min-height: 48px; border: 0; background: none; color: inherit; font-weight: 600; transition: color 0.2s var(--ease); }
+  .controls button:hover { color: #d3b988; }
+  .shut { margin-left: 16px; padding-inline: 12px; }
+</style>

@@ -18,6 +18,12 @@ showStatus();
 setInterval(showStatus, 30_000);
 document.addEventListener('visibilitychange', () => document.hidden || showStatus());
 
+// The bar sits on the opening photo until the page moves
+const bar = document.querySelector('[data-header]');
+const onScroll = () => bar?.classList.toggle('scrolled', scrollY > 64);
+onScroll();
+addEventListener('scroll', onScroll, { passive: true });
+
 // Phone and tablet menu
 const nav = document.querySelector<HTMLDialogElement>('#mobile-nav');
 const openNav = document.querySelector<HTMLButtonElement>('[data-nav-open]');
@@ -59,7 +65,6 @@ for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-map]'))
     const frame = document.createElement('iframe');
     frame.src = btn.dataset.map!;
     frame.title = 'Google map showing The Village Store & Diner in Keymar, Maryland';
-    frame.loading = 'lazy';
     frame.allowFullscreen = true;
     frame.referrerPolicy = 'no-referrer-when-downgrade';
     btn.closest('[data-map-box]')!.replaceChildren(frame);
@@ -68,7 +73,7 @@ for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-map]'))
   });
 
 // Ease content in as it is reached
-const reveals = document.querySelectorAll('.reveal');
+const reveals = document.querySelectorAll('.reveal, .uncover');
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver(
     (entries) => {

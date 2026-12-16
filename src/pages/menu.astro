@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import Key from '../components/Key.astro';
 import Photo from '../components/Photo.astro';
 import Dish from '../components/Dish.astro';
 import { addressLine, business, menu, tel } from '../lib/site';
@@ -13,24 +12,14 @@ const sections = menu.categories.map((c) => ({
 })).filter((c) => c.items.length);
 const groups = [{ id: 'all', label: 'Everything' }, ...menu.groups];
 
-// Photos set into the printed menu, next to the dishes they show
-const pictures: Record<string, { name: string; alt: string; caption: string; ratio?: string; position?: string }[]> = {
-  breakfast: [
-    { name: 'breakfast-scrapple', alt: 'Two fried eggs with slices of crisp scrapple and toast', caption: 'Two eggs with scrapple' },
-    { name: 'french-toast', alt: 'Slices of French toast on a plate', caption: 'French toast' },
-  ],
-  deli: [{ name: 'club', alt: 'Club sandwich stacked with deli meat, bacon, lettuce and tomato', caption: 'The club' }],
-  hot: [
-    { name: 'bacon-cheeseburger', alt: 'Bacon cheeseburger with melted cheese on a bun', caption: 'Bacon cheeseburger', position: '50% 60%' },
-    { name: 'reuben', alt: 'Reuben on grilled bread cut in half', caption: 'Reuben' },
-    { name: 'pulled-pork', alt: 'Pulled pork piled on a bun', caption: 'Pulled pork' },
-  ],
-  subs: [
-    { name: 'steak-and-cheese', alt: 'Steak and cheese sub with a side of curly fries', caption: 'Steak & cheese with curly fries' },
-    { name: 'shrimp-sub', alt: 'A sub piled with fried shrimp, tomato and lettuce', caption: 'A shrimp sub. Call to see if it’s on today', ratio: '4/5' },
-  ],
-  chicken: [{ name: 'fried-chicken', alt: 'Golden fried chicken pieces', caption: 'Fried chicken' }],
-  soups: [{ name: 'chef-salad', alt: 'Chef salad with cheddar, bacon, tomato and egg', caption: 'Chef salad', position: '50% 60%' }],
+// One photograph beside the dishes it belongs to
+const pictures: Record<string, { name: string; alt: string; caption: string; ratio: string; position?: string }> = {
+  breakfast: { name: 'breakfast-scrapple', alt: 'Two fried eggs with crisp scrapple, home fries and toast', caption: 'Eggs with scrapple', ratio: '4/3', position: '50% 70%' },
+  deli: { name: 'club', alt: 'Club sandwich stacked with deli meat, lettuce and tomato', caption: 'The club', ratio: '4/3' },
+  hot: { name: 'bacon-cheeseburger', alt: 'Bacon cheeseburger with melted cheese on a bun', caption: 'Bacon cheeseburger', ratio: '1/1', position: '50% 60%' },
+  subs: { name: 'steak-and-cheese', alt: 'Steak and cheese sub with a side of curly fries', caption: 'Steak & cheese with curly fries', ratio: '4/3' },
+  chicken: { name: 'fried-chicken', alt: 'Golden fried chicken pieces on a plate', caption: 'Fried chicken', ratio: '4/3' },
+  soups: { name: 'chef-salad', alt: 'Chef salad with cheddar, bacon, tomato and egg', caption: 'Chef salad', ratio: '3/2' },
 };
 ---
 
@@ -39,85 +28,71 @@ const pictures: Record<string, { name: string; alt: string; caption: string; rat
   title="Menu and prices | The Village Store & Diner, Keymar, MD"
   description="Breakfast, deli sandwiches, burgers, hot and cold subs, fried chicken, pizza, soups and sides at The Village Store & Diner in Keymar, Maryland."
 >
-  <div class="top">
-    <div class="wrap top-in">
-      <div>
-        <h1>The menu</h1>
-        <p class="lede">Breakfast off the griddle, subs made to order, and fried chicken by the piece or by the dozen.</p>
-        <div class="actions no-print">
-          <a class="btn btn-red" href={tel}><Icon name="phone" />Call to order</a>
-          <a class="btn btn-line" href={links.uberEats} target="_blank" rel="noopener">Order on Uber Eats</a>
-        </div>
-      </div>
-      <Photo name="big-platter" alt="A big breakfast platter from the diner" ratio="16/10" sizes="(max-width: 899px) 90vw, 46vw" eager class="no-print" />
-    </div>
+  <div class="wrap top">
+    <h1>The menu</h1>
+    <p class="no-print">Order at the counter, call <a class="text-link" href={tel}>{phone.display}</a>, or use <a class="text-link" href={links.uberEats} target="_blank" rel="noopener">Uber Eats</a>.</p>
     <p class="print-only">{business.name}, {addressLine}, {phone.display}</p>
   </div>
 
-  <div class="wrap layout" data-menu>
-    <div class="tools no-print">
+  <div data-menu>
+    <div class="wrap tools no-print">
       <form class="find" role="search" data-search-form>
-        <label for="q">Search the menu</label>
-        <div class="field">
-          <Icon name="search" />
-          <input id="q" name="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="Try turkey or fries" data-search />
-          <button type="button" aria-label="Clear search" data-clear hidden><Icon name="close" /></button>
-        </div>
+        <label class="sr-only" for="q">Search the menu</label>
+        <Icon name="search" />
+        <input id="q" name="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="Search, like turkey or fries" data-search />
+        <button type="button" aria-label="Clear search" data-clear hidden><Icon name="close" /></button>
       </form>
-      <fieldset class="show">
-        <legend>Show</legend>
-        <div>
-          {groups.map((g) => (
-            <button type="button" data-group={g.id} aria-pressed={g.id === 'all' ? 'true' : 'false'}>{g.label}</button>
-          ))}
-        </div>
-      </fieldset>
+      <div class="show" role="group" aria-label="Show">
+        {groups.map((g) => (
+          <button type="button" data-group={g.id} aria-pressed={g.id === 'all' ? 'true' : 'false'}>{g.label}</button>
+        ))}
+      </div>
       <p class="count" role="status" aria-live="polite" data-count></p>
     </div>
 
     <nav class="cats no-print" aria-label="Menu sections" data-cats>
-      <ul>
+      <ul class="wrap">
         {sections.map((s) => (
-          <li data-cat-link={s.id}><a href={`#${s.id}`}><Key /><span>{s.label}</span></a></li>
+          <li data-cat-link={s.id}><a href={`#${s.id}`}>{s.label}</a></li>
         ))}
       </ul>
     </nav>
 
-    <div class="card">
-      {sections.map((s) => (
-        <section class:list={['cat', `cat-${s.id}`]} id={s.id} data-cat={s.id} data-in-group={s.group} aria-labelledby={`h-${s.id}`}>
-          <header>
-            <h2 id={`h-${s.id}`}>{s.label}</h2>
-            {s.note && <p>{s.note}</p>}
-          </header>
-          <div class:list={['cat-body', { pics: pictures[s.id] }]}>
+    <div class="wrap card" data-card>
+      {sections.map((s) => {
+        const p = pictures[s.id];
+        return (
+          <section class="cat" id={s.id} data-cat={s.id} data-in-group={s.group} aria-labelledby={`h-${s.id}`}>
+            <header>
+              <h2 id={`h-${s.id}`}>{s.label}</h2>
+              {s.note && <p>{s.note}</p>}
+              {p && (
+                <figure class="cat-pics no-print">
+                  <Photo name={p.name} alt={p.alt} ratio={p.ratio} position={p.position} sizes="(max-width: 899px) 92vw, 30vw" />
+                  <figcaption>{p.caption}</figcaption>
+                </figure>
+              )}
+            </header>
             <ul class="dishes">
               {s.items.map((d) => (
                 <li class="dish" data-dish data-text={`${d.name} ${d.description} ${s.label}`.toLowerCase().replace(/[’']/g, '')}><Dish dish={d} /></li>
               ))}
             </ul>
-            {pictures[s.id] && (
-              <div class="cat-pics no-print">
-                {pictures[s.id].map((p) => (
-                  <figure><Photo name={p.name} alt={p.alt} ratio={p.ratio ?? '4/3'} position={p.position} sizes="(max-width: 599px) 90vw, (max-width: 1099px) 44vw, 300px" /><figcaption>{p.caption}</figcaption></figure>
-                ))}
-              </div>
-            )}
-          </div>
-        </section>
-      ))}
+          </section>
+        );
+      })}
 
       <div class="empty" data-empty hidden>
-        <Key />
         <h2>Nothing by that name</h2>
         <p>Try a shorter word, or call and ask. The kitchen may be able to make it.</p>
         <div class="actions">
-          <button class="btn btn-line" type="button" data-reset>Show the whole menu</button>
-          <a class="btn btn-red" href={tel}><Icon name="phone" />Call {phone.display}</a>
+          <button class="btn" type="button" data-reset>Show the whole menu</button>
+          <a class="btn btn-line" href={tel}>Call {phone.display}</a>
         </div>
       </div>
 
-      <aside class="note">
+      <aside class="note" aria-label="About these prices">
+        <div class="rim" aria-hidden="true"></div>
         <p>Prices come from the diner’s online listing, so the counter may charge less. Subs come in two sizes and the price shown is where they start. Menu and prices can change, so please call to confirm. If you have a food allergy, tell us before you order.</p>
         <button class="link no-print" type="button" data-print><Icon name="print" /><span>Print this menu</span></button>
       </aside>
@@ -131,99 +106,77 @@ const pictures: Record<string, { name: string; alt: string; caption: string; rat
 
 <style>
   .print-only { display: none; }
-  .top { background: var(--mint); }
-  .top-in { display: grid; grid-template-columns: 5fr 6fr; gap: 32px clamp(32px, 6vw, 96px); align-items: center; padding-block: clamp(32px, 4vw, 56px); }
-  .top h1 { margin-bottom: 16px; }
-  .top .lede { color: var(--ink); margin-bottom: 24px; }
+  .top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 48px; padding-block: clamp(32px, 4vw, 60px) 28px; }
 
-  .layout { display: grid; grid-template-columns: 248px minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 24px clamp(40px, 5vw, 80px); padding-block: 48px var(--section); align-items: start; }
-  .card { grid-column: 2; grid-row: 1 / span 2; }
-
-  .tools { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .find label, legend { display: block; padding: 0; margin-bottom: 8px; font-weight: 600; color: var(--navy); }
-  .field { display: flex; align-items: center; gap: 8px; height: 48px; padding-left: 12px; border: 2px solid var(--navy); border-radius: var(--radius); background: #fff; color: var(--navy); }
-  .field:focus-within { outline: 3px solid var(--yellow); }
-  .field input { flex: 1; min-width: 0; height: 100%; border: 0; background: none; outline: none; color: var(--ink); }
-  .field input::placeholder { color: #6f6455; opacity: 1; }
-  .field button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; color: var(--navy); }
-  .show { border: 0; margin: 0; padding: 0; min-width: 0; }
-  .show div { display: flex; flex-wrap: wrap; gap: 8px; }
-  .show button { min-height: 40px; padding: 4px 12px; border: 1px solid var(--navy); border-radius: 6px; background: transparent; color: var(--navy); font-size: 1rem; font-weight: 600; transition: background-color 0.2s var(--ease), color 0.2s var(--ease); }
-  .show button:hover { background: var(--sky); }
-  .show button[aria-pressed='true'] { background: var(--navy); color: #fff; }
-  .count { font-size: 1rem; color: var(--ink-2); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 48px; padding-bottom: 20px; }
+  .find { flex: 0 1 340px; display: flex; align-items: center; gap: 12px; height: 48px; border-bottom: 1px solid var(--espresso); }
+  .find:focus-within { border-color: var(--forest); box-shadow: 0 1px 0 var(--forest); }
+  .find input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; border-radius: 0; background: none; outline: none; }
+  .find input::placeholder { color: var(--ink-2); opacity: 1; }
+  .find button { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -12px; border: 0; background: none; }
+  .show { display: flex; flex-wrap: wrap; gap: 4px; }
+  .show button { min-height: 40px; padding: 0 14px; border: 0; border-radius: var(--radius); background: none; font-size: 0.9375rem; font-weight: 500; color: var(--ink-2); transition: color 0.25s var(--ease), background-color 0.25s var(--ease); }
+  .show button:hover { color: var(--forest); }
+  .show button[aria-pressed='true'] { background: var(--forest); color: var(--cream); }
+  .count { flex-basis: 100%; font-size: 0.9375rem; color: var(--ink-2); }
   .count:empty { display: none; }
 
-  .cats { position: sticky; top: calc(var(--header) + 24px); }
-  .cats a { position: relative; display: flex; align-items: center; min-height: 36px; text-decoration: none; color: var(--ink-2); transition: color 0.2s var(--ease), transform 0.3s var(--ease); }
-  .cats a:hover { color: var(--navy); }
-  .cats :global(.key) { position: absolute; left: 0; width: 34px; color: var(--red); opacity: 0; transition: opacity 0.2s var(--ease); }
-  .cats a span { transition: transform 0.3s var(--ease); }
-  .cats a[aria-current] { color: var(--navy); font-weight: 600; }
-  .cats a[aria-current] :global(.key) { opacity: 1; }
-  .cats a[aria-current] span { transform: translateX(44px); }
+  .cats { position: sticky; top: calc(var(--header) - 1px); z-index: 10; background: var(--cream); border-block: 1px solid var(--rule); }
+  .cats ul { display: flex; justify-content: space-between; gap: 24px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .cats ul::-webkit-scrollbar { display: none; }
+  .cats a { display: flex; align-items: center; min-height: 52px; border-block: 2px solid transparent; font-size: 0.9375rem; white-space: nowrap; text-decoration: none; color: var(--ink-2); transition: color 0.25s var(--ease), border-color 0.25s var(--ease); }
+  .cats a:hover { color: var(--forest); }
+  .cats a:focus-visible { outline-offset: -4px; }
+  .cats a[aria-current] { color: var(--forest); font-weight: 600; border-bottom-color: var(--gold); }
 
-  .cat { padding-bottom: 56px; }
-  .cat > header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 32px; padding-bottom: 12px; border-bottom: 3px double var(--navy); margin-bottom: 8px; }
-  .cat h2 { color: var(--red); font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem); }
-  .cat > header p { font-size: 1.0625rem; color: var(--ink-2); max-width: 32em; }
-  .cat-body.pics { display: grid; grid-template-columns: minmax(0, 1fr) clamp(220px, 24vw, 300px); gap: clamp(24px, 4vw, 56px); align-items: start; }
+  .card { padding-bottom: var(--section); scroll-margin-top: 28px; }
+  .cat { display: grid; grid-template-columns: 4fr 8fr; gap: 20px clamp(40px, 6vw, 104px); padding-block: clamp(40px, 5vw, 76px); scroll-margin-top: 28px; }
+  .cat + .cat { border-top: 1px solid var(--rule); }
+  .cat h2 { font-size: clamp(1.875rem, 1.5rem + 1.4vw, 2.75rem); }
+  .cat header > p { margin-top: 10px; max-width: 24em; font-size: 0.9375rem; line-height: 1.55; color: var(--ink-2); }
+  .cat figure { margin-top: 28px; }
+  figcaption { margin-top: 10px; font-size: 0.875rem; color: var(--ink-2); }
+  .dishes { columns: 2; column-gap: clamp(32px, 4.5vw, 72px); padding-top: 4px; }
   .dish { padding-block: 10px; break-inside: avoid; }
-  .cat-body:not(.pics) .dishes { columns: 2; column-gap: clamp(32px, 4vw, 56px); }
-  .cat-pics { display: grid; gap: 20px; padding-top: 16px; }
-  .cat-pics figcaption { margin-top: 6px; font-size: 1rem; color: var(--ink-2); }
-  .cat :global(.dish-desc) { padding-right: 56px; }
 
-  .empty { padding-block: 24px 64px; }
-  .empty :global(.key) { width: 72px; color: var(--red); margin-bottom: 20px; }
-  .empty p { margin: 8px 0 24px; }
-  .note { padding-top: 24px; border-top: 3px double var(--navy); font-size: 1.0625rem; color: var(--ink-2); }
-  .note p { max-width: 42em; }
-  .note .link { margin-top: 8px; padding: 0; background: none; border: 0; }
+  .empty { padding-block: 64px; }
+  .empty p { margin: 12px 0 28px; }
+  .note { font-size: 0.9375rem; line-height: 1.6; color: var(--ink-2); }
+  .note p { max-width: 50em; margin-block: 24px 8px; }
 
+  @media (max-width: 1099px) { .dishes { columns: 1; } }
   @media (max-width: 899px) {
-    .top-in { grid-template-columns: minmax(0, 1fr); }
-    .layout { display: block; padding-block: 24px 56px; }
-    .tools { margin-bottom: 20px; }
-    .show div { display: grid; grid-template-columns: 1fr 1fr; }
-    .show button { min-height: 44px; font-size: 1rem; line-height: 1.2; padding-inline: 6px; }
-    .show button:first-child { grid-column: 1 / -1; }
-    .cats { top: var(--header); z-index: 10; margin: 0 calc(var(--gutter) * -1) 28px; background: var(--ivory); border-block: 1px solid var(--rule); }
-    .cats ul { display: flex; gap: 20px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding-inline: var(--gutter); }
-    .cats ul::-webkit-scrollbar { display: none; }
-    .cats a { min-height: 48px; white-space: nowrap; border-bottom: 3px solid transparent; border-top: 3px solid transparent; }
-    .cats a:focus-visible { outline-offset: -3px; }
-    .cats :global(.key) { display: none; }
-    .cats a[aria-current] { border-bottom-color: var(--red); }
-    .cats a[aria-current] span { transform: none; }
-    .cat { scroll-margin-top: 48px; }
-  }
-  @media (max-width: 699px) {
-    .cat { padding-bottom: 40px; }
-    .cat-body.pics { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-    .cat-body:not(.pics) .dishes { columns: 1; }
-    .cat-pics { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; }
-    .cat-pics figure:not(:only-child) :global(img) { aspect-ratio: 1 !important; }
+    .top { padding-block: 28px 12px; }
+    .find { flex-basis: 100%; }
+    .tools { padding-bottom: 12px; gap: 4px; }
+    .show { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-block: 8px; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); width: 100vw; }
+    .show button { white-space: nowrap; min-height: 44px; }
+    .cats ul { justify-content: flex-start; }
+    .cat { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .cat > header { display: contents; }
+    .cat header > p { margin-top: -4px; }
+    .cat figure { order: 1; margin-top: 12px; }
+    .cat figure :global(img) { aspect-ratio: 3 / 2 !important; }
+    .dishes { padding-top: 0; }
+    .cat :global(.dish-desc) { padding-right: 56px; }
   }
 
   @media print {
-    .print-only { display: block; margin: 2mm 0 4mm; }
-    .top { background: none; }
-    .top-in, .layout { display: block; padding: 0; max-width: none; }
-    .top h1 { font-size: 24pt; margin: 0; }
-    .top .lede { display: none; }
-    .card { columns: 2; column-gap: 10mm; }
+    .print-only { display: block; }
+    .top { display: block; padding: 0 0 3mm; max-width: none; }
+    .top h1 { font-size: 24pt; color: #000; }
+    .card { columns: 2; column-gap: 10mm; padding: 0; max-width: none; }
     .cat, .cat[hidden], .dish[hidden] { display: block !important; }
-    .cat { padding-bottom: 4mm; }
-    .cat > header { break-after: avoid; display: block; padding-bottom: 1mm; margin-bottom: 1mm; border-color: #000; }
+    .cat { padding: 0 0 4mm; border: 0 !important; }
+    .cat > header { break-after: avoid; padding-bottom: 1mm; margin-bottom: 1mm; border-bottom: 0.5pt solid #000; }
     .cat h2 { font-size: 14pt; color: #000; }
-    .cat > header p, .note { font-size: 8.5pt; line-height: 1.35; color: #000; }
-    .cat-body.pics { display: block; }
-    .cat-body:not(.pics) .dishes { columns: 1; }
+    .cat header > p, .note { font-size: 8.5pt; line-height: 1.35; color: #000; margin: 0; max-width: none; }
+    .dishes { columns: 1; padding: 0; }
     .dish { padding-block: 0.45mm; }
-    .card :global(.dish-name), .card :global(.dish-price) { font-size: 10pt; line-height: 1.3; color: #000; }
+    .card :global(.dish-name), .card :global(.dish-price) { font-size: 9.5pt; line-height: 1.3; color: #000; }
     .card :global(.dish-desc) { font-size: 8.5pt; line-height: 1.25; color: #333; }
-    .empty { display: none !important; }
-    .note { break-inside: avoid; border-color: #000; }
+    .empty, .rim { display: none !important; }
+    .note { break-inside: avoid; }
+    .note p { margin: 0; }
   }
 </style>

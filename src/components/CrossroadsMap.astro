@@ -1,87 +1,65 @@
 ---
-// Hand-drawn map of the Keymar crossroads. Not to scale; place names and roads are real.
-import key from '../data/key-path.json';
-const tree = (x: number, y: number, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0v-14" stroke="#5d5244" stroke-width="4"/><circle cy="-26" r="15" fill="#3f7350"/><circle cx="-9" cy="-19" r="9" fill="#356445"/></g>`;
-const trees = [
-  [52, 196, 1], [84, 206, 0.8], [40, 404, 0.9], [232, 72, 0.9], [204, 84, 0.7], [500, 96, 1], [532, 104, 0.75],
-  [566, 466, 1], [596, 474, 0.75], [214, 520, 0.9], [186, 470, 0.75], [420, 516, 0.8],
-].map(([x, y, s]) => tree(x, y, s)).join('');
+// Pen-drawn map of the Keymar crossroads. Not to scale; place names and roads are real.
+import { mark } from '../data/brand.json';
+// Ploughed fields, drawn as clipped runs of parallel lines
+const fields = [
+  { id: 'a', d: 'M34 72 252 60 240 208 30 232Z', rot: -6, gap: 9 },
+  { id: 'b', d: 'M420 34 486 30 466 196 404 190Z', rot: 78, gap: 9 },
+  { id: 'c', d: 'M548 40 622 44 622 226 520 222Z', rot: 12, gap: 11 },
+  { id: 'd', d: 'M30 362 238 350 228 396 150 440 34 436Z', rot: 32, gap: 10 },
+  { id: 'e', d: 'M372 402 448 406 420 534 344 530Z', rot: -22, gap: 9 },
+  { id: 'f', d: 'M500 410 622 416 622 536 456 536Z', rot: 64, gap: 11 },
+];
+const lines = (gap: number) => Array.from({ length: Math.ceil(900 / gap) }, (_, i) => `M-450 ${-450 + i * gap}H450`).join('');
 ---
 
 <svg viewBox="0 0 640 560" role="img" aria-labelledby="xr-title xr-desc" class="xmap">
-  <title id="xr-title">Illustrated map of the Keymar crossroads</title>
+  <title id="xr-title">Drawn map of the Keymar crossroads</title>
   <desc id="xr-desc">The diner sits where Francis Scott Key Highway, Route 194, meets Middleburg Road. Taneytown is north, Woodsboro is south, Detour and Thurmont are west, and Middleburg and Union Bridge are east.</desc>
-  <rect width="640" height="560" rx="8" fill="#bcd3ab" />
-  <!-- fields -->
-  <g>
-    <path d="M0 0h270l-22 236L0 262Z" fill="#c9dcb4" />
-    <path d="M372 0h268v250l-278-18Z" fill="#b2cc9f" />
-    <path d="M0 330l250-22-26 252H0Z" fill="#aac797" />
-    <path d="M400 312l240 18v230H372Z" fill="#cfdfb8" />
-    <path d="M30 60l118-12 8 92-120 14Z" fill="#e9d48f" />
-    <path d="M470 412l104 8-10 88-110-8Z" fill="#e9d48f" />
-    <g stroke="#cdb468" stroke-width="3" fill="none">
-      <path d="M50 64l6 84M72 61l6 84M94 59l6 83M116 57l6 82M138 54l6 81" />
-      <path d="M468 429l104 8M466 446l104 8M464 463l104 8M461 480l104 8" />
-    </g>
+  <defs>{fields.map((f) => <clipPath id={`f-${f.id}`}><path d={f.d} /></clipPath>)}</defs>
+  <g class="fields">
+    {fields.map((f) => {
+      const n = f.d.match(/\d+/g)!.map(Number);
+      const cx = n.filter((_, i) => i % 2 === 0).reduce((a, b) => a + b) / (n.length / 2);
+      const cy = n.filter((_, i) => i % 2 === 1).reduce((a, b) => a + b) / (n.length / 2);
+      return <g clip-path={`url(#f-${f.id})`}><path transform={`translate(${cx} ${cy}) rotate(${f.rot})`} d={lines(f.gap)} /></g>;
+    })}
   </g>
-  <!-- creek -->
-  <path d="M-10 470C70 440 96 500 160 474S214 398 250 420 270 500 330 520 420 560 430 580" fill="none" stroke="#8fbdd0" stroke-width="13" stroke-linecap="round" />
-  <!-- railroad -->
-  <g fill="none">
-    <path d="M520 -10C500 120 470 220 478 300S450 480 400 580" stroke="#5d5244" stroke-width="11" stroke-dasharray="3 9" />
-    <path d="M520 -10C500 120 470 220 478 300S450 480 400 580" stroke="#5d5244" stroke-width="3" />
-  </g>
-  <!-- roads -->
-  <g fill="none" stroke-linecap="butt">
-    <path d="M352 -10C344 110 326 200 320 278S292 450 268 580" stroke="#faf6ec" stroke-width="34" />
-    <path d="M-10 306C110 300 210 288 320 278S540 284 650 298" stroke="#faf6ec" stroke-width="28" />
-    <path d="M352 -10C344 110 326 200 320 278S292 450 268 580" stroke="#14295c" stroke-width="3" stroke-dasharray="14 12" />
-  </g>
-  <Fragment set:html={trees} />
-  <!-- barn -->
-  <g transform="translate(86 366)">
-    <path d="M0 48V16L26 0l26 16v32Z" fill="#b3161b" /><path d="M-5 20 26 0l31 20" fill="none" stroke="#7a0f12" stroke-width="5" /><path d="M17 48V28h18v20M17 28l18 20M35 28 17 48" stroke="#faf6ec" stroke-width="2.500" fill="none" />
-    <path d="M60 48V8a10 10 0 0 1 20 0v40Z" fill="#e6dcc4" /><path d="M60 20h20M60 32h20" stroke="#bfb393" stroke-width="2" />
-  </g>
-  <!-- the diner -->
-  <g transform="translate(346 170)">
-    <path d="M-6 92h160v8H-6z" fill="#8f9aa0" />
-    <path d="M4 48h134v44H4z" fill="#4c6da0" />
-    <path d="M14 48v44M24 48v44M34 48v44M102 48v44M112 48v44M122 48v44" stroke="#3f5d8c" stroke-width="2" />
-    <path d="M-8 48 30 20h78l38 28Z" fill="#a98f79" /><path d="M-10 44h160v8H-10z" fill="#14295c" />
-    <path d="M20 58h30v18H20zM104 58h26v18h-26z" fill="#dceaf0" stroke="#14295c" stroke-width="3" />
-    <path d="M66 58h20v34H66z" fill="#2c5ba8" stroke="#14295c" stroke-width="3" />
-    <path d="M4 80h56v12H4zM94 80h44v12H94z" fill="#8d8172" />
-    <path d="M168 100V-34" stroke="#30281f" stroke-width="6" />
-    <rect x="114" y="-34" width="56" height="24" rx="5" fill="#f7cb2e" stroke="#30281f" stroke-width="3" />
-    <rect x="114" y="-6" width="56" height="24" rx="5" fill="#f7cb2e" stroke="#30281f" stroke-width="3" />
-    <g transform="translate(142 -22) scale(.2) translate(-322 -901)" fill="#b3161b" fill-rule="evenodd"><path d={key.d} /></g>
-    <path d="M122 6h40" stroke="#14295c" stroke-width="5" />
-  </g>
-  <!-- labels -->
+  <g class="creek"><path d="M-10 476C70 446 96 506 160 480S214 404 250 426 270 506 330 526 400 566 410 590" /><path d="M-10 484C70 454 98 514 164 487S216 412 246 433 266 513 326 533 392 572 402 594" /></g>
+  <g class="rail"><path d="M524 -10C504 120 478 220 482 300S452 480 402 580" /><path class="ties" d="M524 -10C504 120 478 220 482 300S452 480 402 580" /></g>
+  <g class="road-edge"><path d="M352 -10C344 110 326 200 320 278S292 450 268 580" /><path d="M-10 306C110 300 210 288 320 278S540 284 650 298" /></g>
+  <g class="road"><path d="M352 -10C344 110 326 200 320 278S292 450 268 580" /><path d="M-10 306C110 300 210 288 320 278S540 284 650 298" /></g>
+  <g class="shield"><rect x="316" y="104" width="52" height="28" /><text x="342" y="125" text-anchor="middle">194</text><rect x="196" y="280" width="40" height="28" /><text x="216" y="301" text-anchor="middle">77</text></g>
+  <g class="seal"><circle cx="366" cy="226" r="31" /><circle cx="366" cy="226" r="27" class="ring" /><path d="M347 251 326 274 359 256Z" /><g transform="translate(348 208) scale(.36)"><path d={mark} class="sealamp" /></g></g>
   <g class="towns">
-    <text x="318" y="38" text-anchor="end">Taneytown</text>
-    <text x="250" y="546" text-anchor="end">Woodsboro</text>
-    <text x="20" y="284">Thurmont</text>
-    <text x="20" y="348">Detour</text>
-    <text x="624" y="358" text-anchor="end">Middleburg</text>
-    <text x="624" y="388" text-anchor="end">Union Bridge</text>
+    <text x="306" y="44" text-anchor="end">Taneytown</text>
+    <text x="256" y="540" text-anchor="end">Woodsboro</text>
+    <text x="24" y="284">Thurmont</text>
+    <text x="24" y="336">Detour</text>
+    <text x="628" y="332" text-anchor="end">Middleburg</text>
+    <text x="628" y="360" text-anchor="end">Union Bridge</text>
+    <text x="336" y="326" class="small">Middleburg Rd</text>
   </g>
-  <g class="shield">
-    <rect x="310" y="104" width="62" height="30" rx="6" /><text x="341" y="126" text-anchor="middle">194</text>
-    <rect x="212" y="276" width="50" height="30" rx="6" /><text x="237" y="298" text-anchor="middle">77</text>
-  </g>
-  <text class="road" x="336" y="322">Middleburg Rd</text>
-  <path d="M0 -14 6 2 0 -2 -6 2Z" transform="translate(600 50) scale(1.7)" fill="#14295c" /><text class="north" x="600" y="80" text-anchor="middle">N</text>
+  <g class="north"><path d="M596 64V24M596 22l-5 12h10Z" /><text x="596" y="84" text-anchor="middle">N</text></g>
 </svg>
 
 <style>
-  .xmap { width: 100%; height: auto; }
-  text { font-family: var(--display); font-weight: 600; fill: var(--navy); }
-  .towns text { font-size: 25px; paint-order: stroke; stroke: #cfdfb8; stroke-width: 5px; stroke-linejoin: round; }
-  .shield rect { fill: #fff; stroke: var(--navy); stroke-width: 3; }
-  .shield text { font-size: 21px; }
-  .road { font-size: 19px; paint-order: stroke; stroke: #cfdfb8; stroke-width: 6px; }
-  .north { font-size: 21px; }
+  .xmap { width: 100%; height: auto; background: var(--parchment); }
+  path, circle, rect { fill: none; stroke: var(--espresso); stroke-width: 1.2; }
+  .fields path { stroke: var(--gold); stroke-width: 0.9; opacity: 0.6; }
+  .creek path { stroke: var(--forest); stroke-width: 1.1; opacity: 0.75; }
+  .rail path { stroke-width: 1.2; }
+  .rail .ties { stroke-width: 8; stroke-dasharray: 1.2 8; }
+  .road-edge path { stroke-width: 19; }
+  .road path { stroke: var(--cream); stroke-width: 16.5; }
+  .shield rect { fill: var(--cream); }
+  text { font-family: var(--serif); fill: var(--espresso); }
+  .shield text { font-size: 18px; }
+  .towns text { font-size: 21px; paint-order: stroke; stroke: var(--parchment); stroke-width: 8px; stroke-linejoin: round; }
+  .towns .small { font-size: 18px; font-style: italic; fill: var(--ink-2); }
+  .seal circle:first-child, .seal > path { fill: var(--forest); stroke: none; }
+  .seal .ring { stroke: var(--gold); stroke-width: 1; }
+  .seal .sealamp { fill: var(--cream); stroke: none; }
+  .north path { fill: var(--espresso); }
+  .north text { font-size: 17px; }
 </style>

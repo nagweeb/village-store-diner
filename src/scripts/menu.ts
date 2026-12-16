@@ -65,7 +65,7 @@ function load() {
 
 /** If the reader is deep in the list, bring the first result back into view. */
 function toTop() {
-  const anchor = $<HTMLElement>('[data-cats]');
+  const anchor = $<HTMLElement>('[data-card]');
   const top = layout.getBoundingClientRect().top;
   if (top < 0) anchor.scrollIntoView({ block: 'start', behavior: 'instant' as ScrollBehavior });
 }
@@ -86,7 +86,7 @@ $('[data-print]').addEventListener('click', () => print());
 let current = '';
 function track() {
   const visible = sections.filter((s) => !s.el.hidden);
-  const line = innerHeight * 0.35;
+  const line = innerHeight * 0.3;
   let now = visible[0];
   for (const s of visible) if (s.el.getBoundingClientRect().top <= line) now = s;
   if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) now = visible.at(-1)!;

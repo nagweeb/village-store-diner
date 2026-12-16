@@ -1,18 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
-import Icon from '../components/Icon.astro';
-import Photo from '../components/Photo.astro';
 import Goods, { type Good } from '../components/Goods.astro';
-import { business, tel, url } from '../lib/site';
+import Photo from '../components/Photo.astro';
+import Plate from '../components/Plate.astro';
+import { business, tel } from '../lib/site';
 const { links, phone } = business;
 
 const list: { icon: Good; name: string; text: string }[] = [
   { icon: 'milk', name: 'Milk and juice', text: 'Cold, in the big cooler' },
-  { icon: 'eggs', name: 'Eggs', text: 'Brown eggs, sometimes duck or quail' },
+  { icon: 'deli', name: 'Deli case', text: 'Subs, salads and desserts, made and wrapped' },
   { icon: 'soda', name: 'Cold drinks', text: 'A wall of sodas and more' },
+  { icon: 'coffee', name: 'Hot coffee', text: 'By the cup' },
   { icon: 'snacks', name: 'Snacks', text: 'Chips, cookies and pickles' },
   { icon: 'icecream', name: 'Ice cream', text: 'From the freezer case' },
-  { icon: 'coffee', name: 'Hot coffee', text: 'By the cup' },
   { icon: 'propane', name: 'Propane', text: 'Tank exchange out front' },
   { icon: 'ice', name: 'Bagged ice', text: 'From the freezer out front' },
   { icon: 'hat', name: 'Hats and gloves', text: 'When the weather turns' },
@@ -25,124 +25,105 @@ const list: { icon: Good; name: string; text: string }[] = [
   title="The store | Groceries, local honey & cold drinks in Keymar, MD"
   description="Milk, eggs, local honey, cheese, deli items, snacks, ice, propane and other everyday needs at The Village Store & Diner in Keymar, Maryland."
 >
-  <div class="page">
-    <section class="wrap ad">
-      <header class="masthead">
-        <p><span>Groceries, deli and cold drinks</span><span>Monday to Saturday</span></p>
-        <h1>Stopping in for something?</h1>
-        <p class="sub">Save yourself the drive to town. The store side keeps the everyday things on hand.</p>
-      </header>
+  <header class="wrap open">
+    <h1>Save yourself the drive to town</h1>
+    <p class="lede">The store side keeps the everyday things on hand, and a few you’d go out of your way for.</p>
+  </header>
 
-      <div class="ads">
-        <article class="a-deli">
-          <Photo name="deli-case" alt="The deli case filled with wrapped subs, salads and desserts" ratio="16/10" sizes="(max-width: 899px) 90vw, 55vw" eager />
-          <div>
-            <h2>Deli case</h2>
-            <p>Subs, salads and desserts, made and wrapped. Open the door, grab one, get back on the road.</p>
-          </div>
-        </article>
-        <article class="a-honey">
-          <Goods name="honey" size={96} />
-          <h2>Keymar honey</h2>
-          <p>Jars from Honey View Farm, right here in Keymar.</p>
-          <Photo name="honey" alt="Rows of honey jars on a shelf" ratio="4/3" sizes="(max-width: 899px) 90vw, 30vw" />
-        </article>
-        <article class="a-cheese">
-          <Photo name="cheese" alt="Blocks of flavored cheddar in the cooler" ratio="4/5" sizes="(max-width: 899px) 45vw, 22vw" />
-          <div><h2>Cheddar</h2><p>Flavored blocks, more kinds than you’d expect.</p></div>
-        </article>
-        <article class="a-eggs">
-          <Photo name="brown-eggs" alt="Cartons of brown eggs" ratio="4/5" sizes="(max-width: 899px) 45vw, 22vw" />
-          <div><h2>Farm eggs</h2><p>Brown eggs by the carton. Ask what else came in.</p></div>
-        </article>
-        <article class="a-wraps">
-          <div><h2>Wraps and trays</h2><p>Ready to eat, for the truck, the field or the office.</p></div>
-          <Photo name="wraps" alt="Wraps cut and packed to go" ratio="4/3" sizes="(max-width: 899px) 90vw, 40vw" />
-        </article>
+  <section class="wrap honey">
+    <Plate eager name="honey-detail" alt="Jars of raw honey, one labeled Honey View Farm, Keymar" ratio="7/5" sizes="(max-width: 899px) 100vw, 62vw" class="h-photo" />
+    <div class="h-text reveal">
+      <h2>Honey from down the road</h2>
+      <p>Raw honey from Honey View Farm, right here in Keymar. Small jars come with a wooden dipper tied on.</p>
+    </div>
+  </section>
+
+  <section class="wrap pair">
+    <div class="eggs">
+      <Plate name="brown-eggs" alt="Brown eggs in an open carton" ratio="4/5" sizes="(max-width: 899px) 80vw, 40vw" />
+      <h2>Eggs</h2>
+      <p>Brown eggs by the carton. Some weeks there are duck or quail eggs too, so ask what came in.</p>
+    </div>
+    <div class="cheese">
+      <Plate name="cheese" alt="Blocks of flavored cheddar stacked in the cooler" ratio="1/1" position="50% 70%" sizes="(max-width: 899px) 100vw, 46vw" />
+      <h2>Cheddar</h2>
+      <p>Horseradish and mustard, ghost pepper, Chesapeake Bay. More kinds than you’d expect from a cooler this size.</p>
+    </div>
+  </section>
+
+  <section class="shelf">
+    <div class="wrap">
+      <div class="shelf-top">
+        <h2>Also on the shelves</h2>
+        <p>Stock changes from week to week. If you’re making a special trip, <a class="text-link" href={tel}>call first</a> and we’ll look for you.</p>
       </div>
-    </section>
-
-    <section class="wrap shelf">
-      <h2>What you’ll usually find</h2>
-      <p class="lede">Shelves change from week to week. If you’re making a special trip, call first and we’ll look for you.</p>
       <ul>
         {list.map((g) => (
-          <li><Goods name={g.icon} size={72} /><div><h3>{g.name}</h3><p>{g.text}</p></div></li>
+          <li><Goods name={g.icon} size={56} /><h3>{g.name}</h3><p>{g.text}</p></li>
         ))}
       </ul>
-      <p class="adult">The store also sells beer, wine and spirits to adults 21 and over, with ID. It’s all to take home.</p>
-    </section>
+      <p class="fine">The store also sells beer, wine and spirits to adults 21 and over, with ID. It’s all to take home.</p>
+    </div>
+  </section>
 
-    <section class="wrap">
-      <div class="coupon">
-        <Goods name="deli" size={112} />
-        <div>
-          <h2>Have lunch while you’re here</h2>
-          <p>The kitchen is a few steps from the coolers. Put in your order, then do your shopping.</p>
-        </div>
-        <div class="actions">
-          <a class="btn btn-red" href={tel}><Icon name="phone" />Call {phone.display}</a>
-          <a class="btn btn-line" href={links.directions} target="_blank" rel="noopener"><Icon name="route" />Directions</a>
-        </div>
-        <p class="more"><a class="link" href={url('/menu/')}><span>See the menu</span><Icon name="arrow" /></a></p>
+  <section class="lunch on-dark">
+    <Photo name="steak-and-cheese" alt="A steak and cheese sub with curly fries" ratio="3/2" sizes="(max-width: 899px) 100vw, 50vw" />
+    <div class="lunch-text">
+      <h2>Have lunch while you’re here</h2>
+      <p>The kitchen is a few steps from the coolers. Put in your order, then do your shopping.</p>
+      <div class="actions">
+        <a class="btn btn-cream" href={tel}>Call {phone.display}</a>
+        <a class="btn btn-ghost" href={links.directions} target="_blank" rel="noopener">Get directions</a>
       </div>
-    </section>
-  </div>
+    </div>
+  </section>
 </Base>
 
 <style>
-  /* Laid out like a page from an old grocery circular: one sheet, ruled into departments */
-  .page { background: var(--parchment); padding-block: clamp(20px, 3vw, 40px) var(--section); --line: 2px solid var(--navy); }
-  .masthead { border: solid var(--navy); border-width: 6px 0 2px; padding-block: 10px 28px; }
-  .masthead > p:first-child { display: flex; justify-content: space-between; gap: 16px; font-weight: 600; color: var(--navy); padding-bottom: 8px; border-bottom: var(--line); }
-  h1 { font-size: clamp(2.5rem, 1rem + 6.6vw, 6.75rem); font-weight: 700; line-height: 0.96; letter-spacing: -0.025em; color: var(--red); margin-block: 24px; max-width: 10em; }
-  .sub { font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem); line-height: 1.4; max-width: 32em; }
+  .open { display: grid; grid-template-columns: 7fr 5fr; gap: 20px clamp(32px, 6vw, 96px); align-items: end; padding-block: clamp(40px, 5.5vw, 88px) clamp(32px, 4vw, 56px); }
+  .open h1 { max-width: 9em; font-size: clamp(2.75rem, 1.7rem + 4.2vw, 5.75rem); line-height: 0.98; }
+  .open .lede { padding-bottom: 8px; }
 
-  .ads { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); border-bottom: var(--line); }
-  .ads h2 { color: var(--navy); margin-bottom: 4px; }
-  .ads :global(.photo) { border-radius: 4px; }
-  article { padding: 24px; min-width: 0; }
-  .a-deli { grid-column: 1 / 9; padding-left: 0; border-right: var(--line); display: grid; gap: 20px; }
-  .a-deli div { display: grid; grid-template-columns: auto minmax(0, 24em); gap: 8px 40px; align-items: start; }
-  .a-deli h2 { font-size: clamp(2.25rem, 1.5rem + 2.4vw, 3.75rem); line-height: 1; white-space: nowrap; }
-  .a-honey { grid-column: 9 / 13; padding-right: 0; display: flex; flex-direction: column; }
-  .a-honey p { margin-bottom: 20px; }
-  .a-honey :global(.photo) { margin-top: auto; }
-  .a-honey .goods { margin-bottom: 12px; }
-  .a-cheese, .a-eggs, .a-wraps { border-top: var(--line); }
-  .a-cheese h2, .a-eggs h2, .a-wraps h2 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
-  .a-cheese { grid-column: 1 / 4; padding-left: 0; }
-  .a-eggs { grid-column: 4 / 7; padding-left: 0; }
-  .a-cheese, .a-eggs { display: grid; gap: 16px; align-content: start; }
-  .a-wraps { grid-column: 7 / 13; padding-right: 0; border-left: var(--line); display: flex; flex-direction: column; gap: 20px; }
-  .a-wraps :global(.photo) { margin-top: auto; }
+  .honey { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(20px, 2.4vw, 40px); align-items: end; }
+  .honey :global(.h-photo) { grid-column: 1 / 9; margin-left: calc(var(--bleed) * -1); }
+  .h-text { grid-column: 9 / 13; }
+  .h-text p { margin-top: 16px; }
 
-  .shelf { padding-block: var(--section); }
-  .shelf > h2 { margin-bottom: 12px; }
-  .shelf ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(32px, 5vw, 80px); margin-top: 32px; }
-  .shelf li { display: flex; align-items: center; gap: 24px; padding-block: 16px; border-bottom: 1px solid rgb(20 41 92 / 0.3); }
-  .shelf li p { color: var(--ink-2); }
-  .adult { margin-top: 24px; max-width: 46em; }
+  .pair { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(20px, 2.4vw, 40px); padding-block: var(--section); }
+  .eggs { grid-column: 2 / 6; }
+  .cheese { grid-column: 7 / 13; margin-top: clamp(48px, 10vw, 160px); }
+  .pair h2 { font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem); margin-block: 20px 8px; }
+  .pair p { max-width: 28em; }
 
-  .coupon { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px 32px; align-items: center; padding: clamp(24px, 3vw, 40px); background: var(--ivory); border: 3px dashed var(--navy); border-radius: 4px; }
-  .coupon h2 { margin-bottom: 8px; }
-  .coupon .actions { flex-direction: column; }
-  .more { grid-column: 2; }
+  .shelf { background: var(--parchment); padding-block: var(--section); }
+  .shelf-top { display: grid; grid-template-columns: 7fr 5fr; gap: 12px clamp(32px, 6vw, 96px); align-items: end; }
+  .shelf ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(32px, 6vw, 96px); margin-block: 40px 28px; border-top: 1px solid var(--rule); }
+  .shelf li { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 24px; padding-block: 18px; border-bottom: 1px solid var(--rule); }
+  .shelf li :global(.goods) { grid-row: 1 / 3; align-self: center; }
+  .shelf li h3 { align-self: end; }
+  .shelf li p { font-size: 0.9375rem; color: var(--ink-2); }
+  .shelf .fine { max-width: 46em; }
+
+  .lunch { display: grid; grid-template-columns: 1fr 1fr; background: var(--forest); color: var(--cream); }
+  .lunch > :global(.photo img) { height: 100%; }
+  .lunch-text { align-self: center; padding: 56px clamp(20px, 6vw, 104px); max-width: 44rem; }
+  .lunch h2 { color: inherit; }
+  .lunch p { margin-block: 16px 28px; max-width: 28em; color: #dcdccb; }
 
   @media (max-width: 899px) {
-    .ads { display: block; }
-    .ads article { padding: 24px 0; border: 0; border-top: var(--line); }
-    .ads article:first-child { border-top: 0; }
-    .a-deli div { grid-template-columns: minmax(0, 1fr); }
-    .a-cheese, .a-eggs { grid-template-columns: 42% minmax(0, 1fr); gap: 20px; align-items: center; }
-    .ads .a-eggs > :global(.photo) { order: 1; }
-    .ads .a-eggs { grid-template-columns: minmax(0, 1fr) 42%; }
-    .coupon { grid-template-columns: minmax(0, 1fr); }
-    .coupon .actions, .more { grid-column: 1; }
-    .coupon .actions { margin-top: 16px; }
+    .open, .shelf-top, .lunch { grid-template-columns: minmax(0, 1fr); }
+    .honey { row-gap: 24px; }
+    .honey :global(.h-photo) { grid-column: 1 / -1; margin-right: calc(var(--bleed) * -1); }
+    .h-text { grid-column: 1 / -1; }
+    .eggs { grid-column: 1 / 10; }
+    .cheese { grid-column: 1 / -1; margin-top: 56px; }
+  }
+  @media (min-width: 600px) and (max-width: 899px) {
+    .eggs { grid-column: 1 / 6; }
+    .cheese { grid-column: 6 / 13; margin-top: 72px; }
   }
   @media (max-width: 599px) {
     .shelf ul { grid-template-columns: minmax(0, 1fr); }
-    .shelf li { gap: 16px; padding-block: 12px; }
+    .shelf li { padding-block: 14px; }
   }
 </style>

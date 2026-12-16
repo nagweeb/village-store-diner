@@ -1,0 +1,14 @@
+---
+import { wordmark } from '../data/brand.json';
+interface Props { class?: string }
+---
+
+<svg class:list={['wordmark', Astro.props.class]} viewBox={wordmark.viewBox} aria-hidden="true" focusable="false">
+  <path d={wordmark.text} fill="currentColor"></path>
+  <path d={wordmark.amp} class="wm-amp"></path>
+</svg>
+
+<style is:global>
+  .wordmark { display: block; width: auto; height: 24px; }
+  .wm-amp { fill: var(--gold); }
+</style>

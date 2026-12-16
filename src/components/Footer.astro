@@ -1,56 +1,42 @@
 ---
-import logo from '../assets/brand/logo-full.svg?url';
-import HoursList from './HoursList.astro';
+import Wordmark from './Wordmark.astro';
 import { business, nav, tel, url } from '../lib/site';
 const { address: a, links } = business;
 ---
 
 <footer class="site-footer on-dark">
   <div class="wrap">
-    <div class="cols">
-      <a class="badge" href={url('/')} aria-label={`${business.name}, home`}>
-        <img src={logo} alt="" width="240" height="170" loading="lazy" />
-      </a>
-      <div>
-        <h2>Find us</h2>
-        <address>{a.street}<br />{a.city}, {a.state} {a.zip}</address>
+    <div class="top">
+      <a class="mark" href={url('/')} aria-label={`${business.name}, home`}><Wordmark /></a>
+      <nav aria-label="Footer">
         <ul>
-          <li><a href={tel}>{business.phone.display}</a></li>
-          <li><a href={links.directions} target="_blank" rel="noopener">Get directions</a></li>
+          {nav.slice(1).map((n) => <li><a href={url(n.path)}>{n.label}</a></li>)}
           <li><a href={links.facebook} target="_blank" rel="noopener">Facebook</a></li>
         </ul>
-      </div>
-      <div class="hours">
-        <h2>Hours</h2>
-        <HoursList />
-      </div>
-      <nav aria-label="Footer">
-        <h2>Pages</h2>
-        <ul>{nav.map((n) => <li><a href={url(n.path)}>{n.label}</a></li>)}</ul>
       </nav>
     </div>
     <div class="base">
-      <p>&copy; {new Date().getFullYear()} {business.name}</p>
-      <p class="concept">This website is an independent design concept. It was not made or approved by the business. Please call to confirm hours, menu and prices.</p>
+      <address>{a.street}, {a.city}, {a.stateCode} {a.zip}<br /><a href={tel}>{business.phone.display}</a></address>
+      <p class="concept">&copy; {new Date().getFullYear()} {business.name}. This website is an independent design concept. It was not made or approved by the business. Please call to confirm hours, menu and prices.</p>
     </div>
   </div>
 </footer>
 
 <style>
-  .site-footer { background: var(--green); color: #f3efe2; padding-block: 64px 32px; font-size: 1.0625rem; }
-  .cols { display: grid; gap: 40px 48px; grid-template-columns: auto 1.1fr 1.4fr 0.7fr; align-items: start; }
-  .badge { display: block; width: fit-content; padding: 16px 20px; background: var(--ivory); border-radius: 12px; }
-  .badge img { width: 232px; }
-  h2 { font-size: 1.25rem; letter-spacing: 0; color: var(--yellow); margin-bottom: 12px; }
-  address { font-style: normal; margin-bottom: 8px; }
-  li a { display: inline-flex; align-items: center; min-height: 36px; text-decoration: underline; text-decoration-color: rgb(243 239 226 / 0.35); text-underline-offset: 4px; transition: text-decoration-color 0.2s var(--ease); }
-  li a:hover { text-decoration-color: currentColor; }
-  .base { display: grid; grid-template-columns: auto minmax(0, 46em); justify-content: space-between; gap: 8px 48px; margin-top: 48px; padding-top: 24px; border-top: 1px solid rgb(243 239 226 / 0.2); font-size: 0.9375rem; line-height: 1.5; color: #cfd8cb; }
-  @media (max-width: 1099px) { .cols { grid-template-columns: 1fr 1fr; } }
+  .site-footer { background: var(--forest); color: var(--cream); padding-block: 56px 40px; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; padding-bottom: 32px; border-bottom: 1px solid var(--rule-light); }
+  .mark { display: flex; align-items: center; min-height: 44px; }
+  .mark :global(.wordmark) { height: 32px; }
+  ul { display: flex; flex-wrap: wrap; gap: 0 32px; }
+  a { text-decoration: none; }
+  li a, address a { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9375rem; font-weight: 500; }
+  li a:hover, address a:hover { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 6px; }
+  .base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 64px; padding-top: 28px; font-size: 0.9375rem; line-height: 1.6; }
+  address { font-style: normal; }
+  .concept { max-width: 44em; color: #c3ccbf; font-size: 0.875rem; }
   @media (max-width: 599px) {
-    .site-footer { padding-block: 48px 32px; }
-    .cols, .base { grid-template-columns: minmax(0, 1fr); }
-    .cols { gap: 32px; }
-    li a { min-height: 44px; }
+    .mark :global(.wordmark) { height: 26px; }
+    ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+    nav { width: 100%; }
   }
 </style>

@@ -1,31 +1,25 @@
 ---
-import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import sign from '../assets/brand/sign-cutout.png';
+import Photo from '../components/Photo.astro';
 import { url } from '../lib/site';
 ---
 
 <Base path="/404" title="Page not found | The Village Store & Diner" description="That page isn’t here. Head back to the menu, the store or the directions.">
-  <section class="lost">
-    <div class="wrap in">
-      <div>
-        <h1>You missed the turn</h1>
-        <p class="lede">There’s no page at this address. Any of these will get you back on the road.</p>
-        <div class="actions">
-          <a class="btn btn-red" href={url('/')}>Back to the front door</a>
-          <a class="btn btn-line" href={url('/menu/')}>See the menu</a>
-        </div>
+  <section class="wrap lost">
+    <div>
+      <h1>You missed the turn</h1>
+      <p class="lede">There’s no page at this address. Any of these will get you back on the road.</p>
+      <div class="actions">
+        <a class="btn" href={url('/')}>Back to the front door</a>
+        <a class="btn btn-line" href={url('/menu/')}>See the menu</a>
       </div>
-      <Picture src={sign} alt="" widths={[300, 600]} sizes="(max-width: 899px) 50vw, 300px" formats={['avif', 'webp']} fallbackFormat="png" />
     </div>
+    <Photo name="sign" alt="The Village Store sign on its pole" sizes="(max-width: 899px) 60vw, 34vw" eager />
   </section>
 </Base>
 
 <style>
-  .lost { background: linear-gradient(var(--sky) 0 82%, #8db087 82%); }
-  .in { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end; min-height: 560px; }
-  .in > div { align-self: center; padding-block: 48px; }
-  .lost .lede { margin-block: 16px 24px; color: var(--ink); }
-  .lost :global(img) { width: clamp(150px, 23vw, 290px); padding-bottom: 24px; }
-  @media (max-width: 599px) { .in { grid-template-columns: minmax(0, 1fr); } .in > div { padding-bottom: 0; } .lost :global(picture) { justify-self: end; } }
+  .lost { display: grid; grid-template-columns: 7fr 5fr; gap: 40px clamp(32px, 6vw, 96px); align-items: center; padding-block: clamp(40px, 6vw, 88px); }
+  .lede { margin-block: 20px 28px; }
+  @media (max-width: 899px) { .lost { grid-template-columns: minmax(0, 1fr); } .lost :global(.photo) { width: 60%; } }
 </style>
