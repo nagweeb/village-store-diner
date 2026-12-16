@@ -53,10 +53,9 @@ jobs:
             if(files.includes('404.html'))await check(base+'qa-missing-page/',404);
             for(const asset of assets)contains+='\n'+await check(asset);
             const bar=contains.match(/\.bar-in[^{}]{0,100}\{[^}]*column-gap:\s*24px/);
-              const search=contains.match(/.{0,50}["']and["'].{0,50}/g)?.find(s=>s.includes("filter("))||'';
               const updated=contains.includes('item matches')&&contains.includes('items match')&&contains.includes('getBoundingClientRect')&&contains.includes('instant');
-              const found=Boolean(bar&&updated&&search);
-              console.log('Tablet rule',bar?.[0], 'Search keyword filter',search,'Sticky filtering',updated);
+              const found=Boolean(bar&&updated);
+              console.log('Tablet rule',bar?.[0], 'Sticky filtering',updated);
               if(!found)console.log('Bar rules',contains.match(/\.bar-in[^{}]{0,100}\{[^}]{0,160}/g),'Bundle count',assets.size);
             if(found){
               if(site===4){
@@ -70,5 +69,18 @@ jobs:
             }
             if(attempt===2)throw Error('New release marker missing');
             await sleep(10000);
+          }
+          NODE
+      - name: Check real menu search in Chrome at tablet width
+        run: |
+          node --input-type=module <<'NODE'
+          import {execFileSync} from 'node:child_process';
+          import assert from 'node:assert/strict';
+          for(const [term,count] of [['Biscuits and gravy',1],['Reuben',1],['French toast',1],['Cheeseburger',3]]){
+            const url='https://nagweeb.github.io/village-store-diner/menu/?q='+encodeURIComponent(term);
+            const html=execFileSync('google-chrome',['--headless','--no-first-run','--window-size=911,820','--virtual-time-budget=4000','--dump-dom',url],{timeout:40000,maxBuffer:8000000,encoding:'utf8',stdio:['ignore','pipe','ignore']});
+            const actual=html.match(/<p[^>]*data-count[^>]*>([^<]*)<\/p>/)?.[1]?.trim();
+            console.log(term, actual);
+            assert.equal(actual,count===1?'1 item matches':count+' items match');
           }
           NODE
